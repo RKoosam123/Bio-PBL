@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dopamine / Withdrawal / Stress | CHR8 & OUD</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;1,9..144,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+.dopa-wrap {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 100px 4vw 6rem;
+}
+
+/* HERO */
+.dopa-hero { margin-bottom: 3rem; }
+.dopa-hero h1 {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700; color: #fff;
+  letter-spacing: -0.02em; line-height: 1.1; margin-bottom: 0.7rem;
+}
+.dopa-hero p { font-size: 0.95rem; color: var(--muted); line-height: 1.8; max-width: 680px; }
+
+/* SECTION BLOCKS */
+.dopa-section {
+  margin-bottom: 3.5rem;
+  opacity: 0; transform: translateY(20px);
+  transition: opacity 0.5s, transform 0.5s;
+}
+.dopa-section.visible { opacity: 1; transform: translateY(0); }
+
+.dopa-section-label {
+  font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase;
+  margin-bottom: 0.4rem; display: flex; align-items: center; gap: 0.5rem;
+}
+.dopa-section-label .dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+
+.dopa-section h2 {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(1.3rem, 2.5vw, 1.9rem);
+  font-weight: 700; color: #fff;
+  letter-spacing: -0.01em; margin-bottom: 1.2rem; line-height: 1.2;
+}
+
+/* TWO-COL GRID */
+.two-col {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 2rem; align-items: start;
+}
+
+/* CARD */
+.info-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 14px; padding: 1.4rem;
+}
+.info-card h3 {
+  font-family: 'Fraunces', serif; font-size: 1.05rem;
+  color: #fff; margin-bottom: 0.8rem;
+}
+
+/* BULLET LIST */
+.bullet-list { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+.bullet-list li {
+  display: flex; gap: 0.7rem; align-items: flex-start;
+  font-size: 0.88rem; color: var(--muted); line-height: 1.65;
+}
+.bullet-list li::before {
+  content: '→'; font-weight: 700; flex-shrink: 0;
+  margin-top: 1px;
+}
+.bullet-list li strong { color: var(--text); }
+
+/* CALLOUT */
+.dopa-callout {
+  display: flex; gap: 0.9rem; align-items: flex-start;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 1rem 1.2rem; margin-top: 1.2rem;
+}
+.dopa-callout .icon { font-size: 1rem; flex-shrink: 0; margin-top: 2px; }
+.dopa-callout p { font-size: 0.86rem; color: var(--muted); line-height: 1.72; margin: 0; }
+.dopa-callout p strong { color: var(--text); }
+
+/* WITHDRAWAL TIMELINE */
+.timeline-row {
+  display: grid; grid-template-columns: 1fr 1fr 1fr;
+  border: 1px solid var(--border); border-radius: 12px; overflow: hidden;
+}
+.timeline-cell {
+  padding: 1.1rem 1.2rem; border-right: 1px solid var(--border);
+}
+.timeline-cell:last-child { border-right: none; }
+.timeline-cell h4 {
+  font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase;
+  margin-bottom: 0.6rem;
+}
+.timeline-cell ul { list-style: none; }
+.timeline-cell li {
+  font-size: 0.82rem; color: var(--muted); line-height: 1.7;
+  padding-left: 0.8rem; position: relative;
+}
+.timeline-cell li::before { content: '·'; position: absolute; left: 0; }
+
+/* DIVIDER */
+.dopa-divider { border: none; border-top: 1px solid var(--border); margin: 0 0 3.5rem; }
+
+@media (max-width: 720px) {
+  .two-col { grid-template-columns: 1fr; }
+  .timeline-row { grid-template-columns: 1fr; }
+  .timeline-cell { border-right: none; border-bottom: 1px solid var(--border); }
+  .timeline-cell:last-child { border-bottom: none; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">CHR8 &amp; OUD</div>
+  <div class="nav-tabs">
+    <a class="nav-tab"        href="index.html">Home</a>
+    <a class="nav-tab"        href="Quiz.html">Quiz Practice</a>
+    <a class="nav-tab"        href="OUD.html">Overview of OUD</a>
+    <a class="nav-tab active" href="Dopamine.html">Dopamine / Withdrawal / Stress</a>
+    <a class="nav-tab"        href="Expression.html">Gene Expression</a>
+    <a class="nav-tab"        href="Sources.html">Sources</a>
+  </div>
+</nav>
+
+<div class="dopa-wrap">
+
+  <div class="dopa-hero dopa-section">
+    <div class="section-header">Neuroscience</div>
+    <h1>Dopamine, Withdrawal &amp; Stress</h1>
+    <p>Opioids affect the brain in three major ways: they hijack the dopamine reward system, they activate a counter-system that creates negative feelings, and they disrupt stress regulation. Each of these is tied to genes on Chromosome 8.</p>
+  </div>
+
+  <!-- ── SECTION 1: DOPAMINE REWARD ── -->
+  <div class="dopa-section">
+    <div class="dopa-section-label" style="color:#f5a623">
+      <span class="dot" style="background:#f5a623"></span>Section 01
+    </div>
+    <h2>The Dopamine Reward System</h2>
+    <div class="two-col">
+      <div>
+        <ul class="bullet-list">
+          <li>The brain's reward center runs from the <strong>Ventral Tegmental Area (VTA)</strong> to the <strong>Nucleus Accumbens (NAcc)</strong>. This is where dopamine — the brain's "feel-good" signal — is released.</li>
+          <li>The VTA contains <strong>GABA neurons</strong> that normally act as a brake on dopamine release. Opioids shut these GABA neurons down, removing the brake.</li>
+          <li>With the brake gone, dopamine floods the NAcc, creating intense pleasure and teaching the brain to repeat the behavior — this is how addiction starts (Branco et al., 2025).</li>
+          <li>Over time, the brain starts linking places, people, and smells to this dopamine surge. These become <strong>triggers</strong> that cause craving even without drug use.</li>
+          <li>With repeated opioid use, the brain produces less dopamine on its own. Natural rewards like food and socializing stop feeling enjoyable — this is called <strong>anhedonia</strong> (Dagher et al., 2024).</li>
+        </ul>
+        <div class="dopa-callout" style="border-left:3px solid #f5a623">
+          <div class="icon">🧬</div>
+          <p><strong>Chr8 — CHRNA6 (8p11):</strong> CHRNA6 encodes proteins on mesolimbic dopamine neurons. Variants in this gene alter how much dopamine is released in response to drugs, affecting reinforcement and craving strength (Cai et al., 2022).</p>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <h3>Reward Pathway — Step by Step</h3>
+        <ul class="bullet-list">
+          <li><strong>Step 1:</strong> Opioid binds to mu-opioid receptors on VTA GABA neurons</li>
+          <li><strong>Step 2:</strong> GABA neurons are silenced — the dopamine "brake" is off</li>
+          <li><strong>Step 3:</strong> VTA dopamine neurons fire freely</li>
+          <li><strong>Step 4:</strong> Dopamine floods the NAcc → intense euphoria and pleasure</li>
+          <li><strong>Step 5:</strong> Brain records the event, connecting context (cues) to the reward</li>
+          <li><strong>Step 6:</strong> With repeated use, dopamine receptors (D2) reduce in number → anhedonia</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <hr class="dopa-divider"/>
+
+  <!-- ── SECTION 2: ANTI-REWARD (DYNORPHIN/KOR) ── -->
+  <div class="dopa-section">
+    <div class="dopa-section-label" style="color:#7b5ea7">
+      <span class="dot" style="background:#7b5ea7"></span>Section 02
+    </div>
+    <h2>The Anti-Reward System: Dynorphin &amp; KOR</h2>
+    <div class="two-col">
+      <div class="info-card">
+        <h3>What is the Anti-Reward System?</h3>
+        <ul class="bullet-list">
+          <li>The brain has a built-in counter to reward — a system that pushes back when too much dopamine is released.</li>
+          <li><strong>Dynorphin</strong> is a molecule the body releases in response to chronic opioid use and stress. It activates Kappa-Opioid Receptors (KORs).</li>
+          <li>KOR activation decreases dopamine levels and creates feelings of <strong>stress, sadness, and irritability</strong> — the opposite of the euphoria opioids initially produce (Wen et al., 2023).</li>
+          <li>Dynorphin and KORs also change how D1 and D2 neurons in the NAcc respond, pushing the brain toward negative emotions and making pleasure harder to feel.</li>
+          <li>Chronic drug use and stress make this system stronger — this is why long-term users feel worse and worse without the drug.</li>
+          <li>During withdrawal, this anti-reward system dominates — producing a state called <strong>Hyperkatifeia</strong>: extreme sensitivity to emotional pain and stress (Koob et al., 2023).</li>
+        </ul>
+      </div>
+      <div>
+        <div class="info-card" style="margin-bottom:1rem">
+          <h3>Hyperkatifeia Explained</h3>
+          <p style="font-size:0.88rem;color:var(--muted);line-height:1.7">During withdrawal, the central amygdala and the bed nucleus of the Stria Terminalis (BNST) release more dynorphin and corticotropin-releasing factors (CRF). This produces Hyperkatifeia — a state of extra sensitivity to emotional pain and stress that makes withdrawal feel psychologically unbearable and greatly increases the risk of relapse (Koob et al., 2023).</p>
+        </div>
+        <div class="dopa-callout" style="border-left:3px solid #7b5ea7">
+          <div class="icon">🧬</div>
+          <p><strong>Chr8 — OPRK1 (8q11):</strong> OPRK1 encodes the KOR receptor. The 36G&gt;T SNP in OPRK1 is found more often in heroin-dependent individuals. T-allele carriers experience worse adverse effects when trying to stop opioids (Greenwald et al., 2025).</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="dopa-divider"/>
+
+  <!-- ── SECTION 3: WITHDRAWAL ── -->
+  <div class="dopa-section">
+    <div class="dopa-section-label" style="color:#e05c6a">
+      <span class="dot" style="background:#e05c6a"></span>Section 03
+    </div>
+    <h2>What Happens During Withdrawal</h2>
+    <div class="two-col">
+      <div>
+        <ul class="bullet-list">
+          <li>The <strong>Locus Coeruleus (LC)</strong> controls norepinephrine — the brain chemical that regulates alertness, heart rate, and stress responses.</li>
+          <li>During opioid use, the LC is suppressed and produces less norepinephrine, creating the calm, sedated feeling associated with opioids.</li>
+          <li>When opioids are stopped, the LC becomes <strong>hyperactive</strong> — flooding the body with norepinephrine. This causes palpitations, sweating, anxiety, and insomnia.</li>
+          <li>Opioids also change the balance of <strong>AMPA and NMDA</strong> signaling systems that control learning and memory. Some neurons become overly excitable; others reduce activity. This makes drug cues feel more powerful and cravings harder to resist (Thompson et al., 2021).</li>
+          <li>Stress also conditions the LC — repeated stress can train it to behave as if the person is in withdrawal, even when no drug is involved.</li>
+        </ul>
+        <div class="dopa-callout" style="border-left:3px solid #e05c6a">
+          <div class="icon">🧬</div>
+          <p><strong>Chr8 — ADCY8 (8q24):</strong> ADCY8 becomes upregulated during chronic opioid use — a process called supersensitization. When opioids are removed, ADCY8 drives a rebound surge in neuronal excitability that underlies the physical withdrawal syndrome (Kim et al., 2024).</p>
+        </div>
+      </div>
+
+      <div>
+        <div class="info-card" style="margin-bottom:1rem">
+          <h3>Serotonin Disruption</h3>
+          <p style="font-size:0.88rem;color:var(--muted);line-height:1.7;margin-bottom:0">Serotonin controls sleep, mood, and emotional stability. Some of the same KORs that control dopamine also alter how serotonin moves in the brain. This disruption contributes to irritability, sadness, and impulsive behavior — and it can persist long after physical withdrawal ends (Thompson et al., 2021).</p>
+        </div>
+        <div class="timeline-row">
+          <div class="timeline-cell" style="background:rgba(245,166,35,0.04)">
+            <h4 style="color:#f5a623">6–12 hours</h4>
+            <ul>
+              <li>Anxiety &amp; restlessness</li>
+              <li>Yawning, sweating</li>
+              <li>Muscle aches</li>
+              <li>Runny nose</li>
+            </ul>
+          </div>
+          <div class="timeline-cell" style="background:rgba(224,92,106,0.04)">
+            <h4 style="color:#e05c6a">24–72 hours</h4>
+            <ul>
+              <li>Peak symptoms</li>
+              <li>Nausea, vomiting</li>
+              <li>Severe cravings</li>
+              <li>Insomnia</li>
+            </ul>
+          </div>
+          <div class="timeline-cell" style="background:rgba(58,157,255,0.04)">
+            <h4 style="color:#3a9dff">1–2 weeks</h4>
+            <ul>
+              <li>Physical resolving</li>
+              <li>Anhedonia peaks</li>
+              <li>Depression</li>
+              <li>Highest relapse risk</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="dopa-divider"/>
+
+  <!-- ── SECTION 4: STRESS & CRH ── -->
+  <div class="dopa-section">
+    <div class="dopa-section-label" style="color:#f0a0c0">
+      <span class="dot" style="background:#f0a0c0"></span>Section 04
+    </div>
+    <h2>Stress &amp; the Relapse Cycle</h2>
+    <div class="two-col">
+      <div class="info-card">
+        <h3>How Stress Drives Relapse</h3>
+        <ul class="bullet-list">
+          <li>Stress is the single biggest trigger for opioid relapse. Individuals who suffer from chronic stress have activated neurobiological systems that influence addiction pathways (López Lloreda, 2024).</li>
+          <li>When stressed, the hypothalamus releases <strong>CRH (Corticotropin-Releasing Hormone)</strong>, which activates the HPA axis and produces cortisol — the stress hormone.</li>
+          <li>CRH also acts directly on the <strong>amygdala and BNST</strong>, creating the anxious, negative emotional state that drives drug seeking.</li>
+          <li>In healthy people, <strong>CRHBP</strong> (a binding protein encoded on Chr 8q13) sequesters free CRH and prevents the stress response from becoming overwhelming.</li>
+          <li>In OUD patients — especially those with CRHBP gene variants — this buffering is reduced. Stress responses become disproportionately intense, and stress-induced craving becomes very hard to resist (Wood et al., 2025).</li>
+          <li>Chronic cortisol also damages the prefrontal cortex over time — the brain region needed to resist impulses and make good decisions — making it even harder to stay abstinent.</li>
+        </ul>
+      </div>
+      <div>
+        <div class="info-card" style="margin-bottom:1rem">
+          <h3>The Vicious Cycle</h3>
+          <p style="font-size:0.88rem;color:var(--muted);line-height:1.75;margin-bottom:0">OUD dysregulates the stress system → stress triggers craving → relapse → relapse further dysregulates the stress system. This is why relapse rates remain high even after long periods of abstinence. The brain's stress response has been fundamentally altered by opioid use, and it takes time to recover.</p>
+        </div>
+        <div class="dopa-callout" style="border-left:3px solid #f0a0c0">
+          <div class="icon">🧬</div>
+          <p><strong>Chr8 — CRHBP (8q13):</strong> CRHBP is expressed in Sst+ interneurons of the basolateral amygdala (BLA). Its knockdown in the BLA increases oxycodone intake — showing CRHBP normally acts as a brake on opioid reinforcement. CRHBP variants predict greater craving in response to stress cues (Wood et al., 2025).</p>
+        </div>
+        <div class="dopa-callout" style="border-left:3px solid #30c97e; margin-top:0.8rem">
+          <div class="icon">🧬</div>
+          <p><strong>Chr8 — NRG1 (8p12):</strong> NRG1 is associated with psychiatric disorders (schizophrenia, bipolar) that share genetic loci with OUD. These shared loci contribute to higher vulnerability to developing opioid addiction in those who already have mental health conditions (Mathis et al., 2025).</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const obs = new IntersectionObserver(
+  entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }),
+  { threshold: 0.07 }
+);
+document.querySelectorAll('.dopa-section').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>

@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz Practice | CHR8 & OUD</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;1,9..144,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">CHR8 &amp; OUD</div>
+  <div class="nav-tabs">
+    <a class="nav-tab"        href="index.html">Home</a>
+    <a class="nav-tab active" href="Quiz.html">Quiz Practice</a>
+    <a class="nav-tab"        href="OUD.html">Overview of OUD</a>
+    <a class="nav-tab"        href="Dopamine.html">Dopamine / Withdrawal / Stress</a>
+    <a class="nav-tab"        href="Expression.html">Gene Expression</a>
+    <a class="nav-tab"        href="Sources.html">Sources</a>
+  </div>
+</nav>
+
+<div class="quiz-wrap">
+
+  <div class="quiz-header">
+    <div class="section-header">Quiz Practice</div>
+    <h1 class="section-title" style="margin-bottom:0.4rem">OUD &amp; Chromosome 8</h1>
+    <p class="quiz-subtitle">10 multiple-choice questions based on the research paper. Dopamine · Anti-Reward · Withdrawal · Stress · Genetics · Treatment</p>
+  </div>
+
+  <div class="progress-wrap">
+    <div class="progress-meta">
+      <span id="progressLabel">Question 1 of 10</span>
+      <span id="scoreLabel">Score: 0</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+  </div>
+
+  <!-- Q1 -->
+  <div class="question-card active" id="q1">
+    <div class="q-number">Question 01</div>
+    <span class="q-category cat-dopamine">Dopamine Signaling</span>
+    <div class="q-text">What do GABA neurons in the VTA normally do, and what happens when opioids are introduced?</div>
+    <div class="options">
+      <button class="option-btn" onclick="answer(this,false,'q1')"><span class="option-letter">A</span>They release dopamine directly into the NAcc; opioids stop this</button>
+      <button class="option-btn" onclick="answer(this,true,'q1')"><span class="option-letter">B</span>They act as a brake on dopamine neurons; opioids shut them down, causing a dopamine flood</button>
+      <button class="option-btn" onclick="answer(this,false,'q1')"><span class="option-letter">C</span>They produce serotonin; opioids convert them into dopamine producers</button>
+      <button class="option-btn" onclick="answer(this,false,'q1')"><span class="option-letter">D</span>They absorb excess dopamine; opioids activate them to release it</button>
+    </div>
+    <div class="explanation" id="exp-q1"><strong>Correct — B.</strong> GABA neurons in the VTA act as a brake on dopamine-producing cells. Opioids shut these GABA cells down, removing the brake. Dopamine then transfers to the nucleus accumbens (NAcc), causing intense pleasure and teaching the brain to repeat the behavior (Branco et al., 2025).</div>
+    <button class="next-btn" id="next-q1" onclick="nextQ(2)">Next Question →</button>
+  </div>
+
+  <!-- Q2 -->
+  <div class="question-card" id="q2">
+    <div class="q-number">Question 02</div>
+    <span class="q-category cat-dopamine">Dopamine Signaling</span>
+    <div class="q-text">What is anhedonia, and why does it develop in OUD patients?</div>
+    <div class="options">
+      <button class="option-btn" onclick="answer(this,false,'q2')"><span class="option-letter">A</span>An allergic reaction to opioid medications</button>
+      <button class="option-btn" onclick="answer(this,false,'q2')"><span class="option-letter">B</span>Increased sensitivity to pleasure caused by dopamine surges</button>
+      <button class="option-btn" onclick="answer(this,true,'q2')"><span class="option-letter">C</span>The inability to feel pleasure from normal activities, caused by the brain producing less dopamine after chronic opioid use</button>
+      <button class="option-btn" onclick="answer(this,false,'q2')"><span class="option-letter">D</span>A type of withdrawal seizure triggered by stopping opioids</button>
+    </div>
+    <div class="explanation" id="exp-q2"><strong>Correct — C.</strong> When an individual becomes dependent on opioids, the brain stops making as much dopamine on its own. This creates a consistent low-dopamine state — meaning natural rewards like food and socializing stop feeling enjoyable. This is called anhedonia (Dagher et al., 2024).</div>
+    <button class="next-btn" id="next-q2" onclick="nextQ(3)">Next Question →</button>
+  </div>
+
+  <!-- Q3 -->
+  <div class="question-card" id="q3">
+    <div class="q-number">Question 03</div>
+    <span class="q-category cat-psych">Anti-Reward System</span>
+    <div class="q-text">What molecule activates the Kappa Opioid Receptor (KOR), and what does this produce?</div>
+    <div class="options">
+      <button class="option-btn" onclick="answer(this,false,'q3')"><span class="option-letter">A</span>Serotonin; it produces feelings of calm and wellbeing</button>
+      <button class="option-btn" onclick="answer(this,true,'q3')"><span class="option-letter">B</span>Dynorphin; it decreases dopamine and creates stress, sadness, and irritability</button>
+      <button class="option-btn" onclick="answer(this,false,'q3')"><span class="option-letter">C</span>Cortisol; it stimulates reward circuits in the NAcc</button>
+      <button class="option-btn" onclick="answer(this,false,'q3')"><span class="option-letter">D</span>Norepinephrine; it creates the euphoria associated with opioids</button>
+    </div>
+    <div class="explanation" id="exp-q3"><strong>Correct — B.</strong> Dynorphin is a molecule released by the body that activates Kappa-opioid receptors (KORs), encoded by OPRK1 on Chr 8q11. This system decreases dopamine levels, which creates feelings of stress, sadness, and irritability — the opposite of opioid euphoria. This is the anti-reward system (Wen et al., 2023).</div>
+    <button class="next-btn" id="next-q3" onclick="nextQ(4)">Next Question →</button>
+  </div>
+
+  <!-- Q4 -->
+  <div class="question-card" id="q4">
+    <div class="q-number">Question 04</div>
+    <span class="q-category cat-psych">Genetics</span>
+    <div class="q-text">The 36G&gt;T SNP in OPRK1 (Chr 8q11) is found more frequently in heroin-dependent individuals. What does this SNP do?</div>
+    <div class="options">
+      <button class="option-btn" onclick="answer(this,false,'q4')"><span class="option-letter">A</span>It increases the amount of dopamine produced in the VTA</button>
+      <button class="option-btn" onclick="answer(this,false,'q4')"><span class="option-letter">B</span>It eliminates all KOR receptors, preventing withdrawal</button>
+      <button class="option-btn" onclick="answer(this,true,'q4')"><span class="option-letter">C</span>It alters receptor function via mRNA stability changes, lowering the threshold for opioid dependence under stress</button>
+      <button class="option-btn" onclick="answer(this,false,'q4')"><span class="option-letter">D</span>It increases CRHBP production, reducing stress reactivity</button>
+    </div>
+    <div class="explanation" id="exp-q4"><strong>Correct — C.</strong> The 36G&gt;T SNP in OPRK1 suggests that silent variants can still alter receptor function via mRNA stability changes. SNPs lower the sensitivity threshold for opioid dependence, especially under chronic stress or constant drug exposure (Al-Eitan et al., 2021). T-allele carriers also experience more adverse effects when trying to discontinue opioids (Greenwald et al., 2025).</div>
+    <button class="next-btn" id="next-q4" onclick="nextQ(5)">Next Question →</button>
+  </div>
+
+  <!-- Q5 -->
+  <div class="question-card" id="q5">
+    <div class="q-number">Question 05</div>
+    <span class="q-category cat-psych">Withdrawal</span>
+    <div class="q-text">What causes the physical symptoms of opioid withdrawal — like sweating, palpitations, and anxiety?</div>
+    <div class="options">
+      <button class="option-btn" onclick="answer(this,false,'q5')"><span class="option-letter">A</span>The NAcc stops receiving dopamine entirely</button>
+      <button class="option-btn" onclick="answer(this,false,'q5')"><span class="option-letter">B</span>CRHBP floods the amygdala with CRH</button>
+      <button class="option-btn" onclick="answer(this,true,'q5')"><span class="option-letter">C</span>The Locus Coeruleus becomes hyperactive and releases excessive norepinephrine</button>
+      <button class="option-btn" onclick="answer(this,false,'q5')"><span class="option-letter">D</span>Serotonin levels spike suddenly in the raphe nuclei</button>
+    </div>
+    <div class="explanation" id="exp-q5"><strong>Correct — C.</strong> The Locus Coeruleus (LC) controls norepinephrine, which regulates alertness, heart rate, and stress. During opioid use, LC activity is suppressed. When the drug stops, the LC becomes hyperactive and releases excessive norepinephrine — causing palpitations, sweating, anxiety, and insomnia. Repeated stress can even train the LC to behave as if in withdrawal without any drug being present.</div>
+    <button class="next-btn" id="next-q5" onclick="nextQ(6)">Next Question →</button>
+  </div>
+
+  <!-- Q6 -->
+  <div class="question-card" id="q6">
+    <div class="q-number">Question 06</div>
+    <span class="q-category cat-psych">Stress</span>
+    <div class="q-text">What is the role of CRHBP (Chr 8q13) in the stress response, and what happens in OUD patients with CRHBP variants?</div>
+    <div class="options">
+      <button class="option-btn" onclick="answer(this,false,'q6')"><span class="option-letter">A</span>CRHBP produces cortisol; variants cause cortisol deficiency in OUD patients</button>
+      <button class="option-btn" onclick="answer(this,true,'q6')"><span class="option-letter">B</span>CRHBP neutralizes free CRH; variants reduce this buffering, making stress responses and cravings much more intense</button>
+      <button class="option-btn" onclick="answer(this,false,'q6')"><span class="option-letter">C</span>CRHBP activates the VTA; variants prevent dopamine from reaching the NAcc</button>
+      <button class="option-btn" onclick="answer(this,false,'q6')"><span class="option-letter">D</span>CRHBP suppresses norepinephrine; variants increase norepinephrine and cause insomnia</button>
+    </div>
+    <div class="explanation" id="exp-q6"><strong>Correct — B.</strong> CRHBP is a secreted protein that binds corticotropin-releasing hormone (CRH) with high affinity, neutralizing it. In OUD patients — especially those with CRHBP SNPs — this buffering capacity is reduced. Free CRH acts unopposed on the amygdala and HPA axis, producing exaggerated stress-induced craving and relapse vulnerability (Wood et al., 2025).</div>
+    <button class="next-btn" id="next-q6" onclick="nextQ(7)">Next Question →</button>
+  </div>
+
+  <!-- Q7 -->
+  <div class="question-card" id="q7">
+    <div class="q-number">Question 07</div>
+    <span class="q-category cat-pubhealth">Public Health</span>
+    <div class="q-text">A cross-ancestry meta-analysis of over 600,000 individuals identified which chromosome as containing key OUD risk loci — and which genes were found there?</div>
+    <div class="options">
+      <button class="option-btn" onclick="answer(this,false,'q7')"><span class="option-letter">A</span>Chromosome 3 — containing the GABA receptor cluster</button>
+      <button class="option-btn" onclick="answer(this,false,'q7')"><span class="option-letter">B</span>Chromosome 17 — containing the serotonin transporter gene</button>
+      <button class="option-btn" onclick="answer(this,true,'q7')"><span class="option-letter">C</span>Chromosome 8 — specifically the OPRM1 and OPRK1 regions</button>
+      <button class="option-btn" onclick="answer(this,false,'q7')"><span class="option-letter">D</span>Chromosome 11 — containing the dopamine D2 receptor gene</button>
+    </div>
+    <div class="explanation" id="exp-q7"><strong>Correct — C.</strong> A landmark GWAS meta-analysis of over 600,000 individuals (~30,000 OUD cases) identified Chromosome 8 — specifically the OPRM1 and OPRK1 regions — as critical clusters where genetic variations directly correlate with OUD diagnosis. Using Mendelian Randomization, the study showed these variants were causal factors, not just correlations (Kember et al., 2022).</div>
+    <button class="next-btn" id="next-q7" onclick="nextQ(8)">Next Question →</button>
+  </div>
+
+  <!-- Q8 -->
+  <div class="question-card" id="q8">
+    <div class="q-number">Question 08</div>
+    <span class="q-category cat-pubhealth">Public Health</span>
+    <div class="q-text">What ethical concern does the paper raise about using genetic markers like NRG1 and CRHBP in clinical settings?</div>
+    <div class="options">
+      <button class="option-btn" onclick="answer(this,false,'q8')"><span class="option-letter">A</span>Genetic testing is too expensive and only available to wealthy patients</button>
+      <button class="option-btn" onclick="answer(this,false,'q8')"><span class="option-letter">B</span>Patients might use genetic results to avoid treatment entirely</button>
+      <button class="option-btn" onclick="answer(this,true,'q8')"><span class="option-letter">C</span>Insurers or employers could use genetic data to discriminate against individuals with biological vulnerability markers</button>
+      <button class="option-btn" onclick="answer(this,false,'q8')"><span class="option-letter">D</span>Genetic data might make doctors prescribe too many opioids</button>
+    </div>
+    <div class="explanation" id="exp-q8"><strong>Correct — C.</strong> The paper raises concerns about "genetic discrimination" — insurers or employers accessing markers like NRG1 or CRHBP and using them as labels for biological vulnerability rather than clinical tools. The medical community must advocate for strict privacy protocols to ensure genetic data is used for treatment optimization only (CPIC, 2021).</div>
+    <button class="next-btn" id="next-q8" onclick="nextQ(9)">Next Question →</button>
+  </div>
+
+  <!-- Q9 -->
+  <div class="question-card" id="q9">
+    <div class="q-number">Question 09</div>
+    <span class="q-category cat-pharma">Pharmacology</span>
+    <div class="q-text">What is ADCY8 supersensitization, and why does it matter for treating OUD?</div>
+    <div class="options">
+      <button class="option-btn" onclick="answer(this,false,'q9')"><span class="option-letter">A</span>ADCY8 produces extra serotonin during withdrawal, making patients feel better</button>
+      <button class="option-btn" onclick="answer(this,true,'q9')"><span class="option-letter">B</span>Chronic opioid use causes ADCY8 to upregulate, raising the neuron's "set point" — meaning MAT dosing must be precisely calibrated to that new baseline</button>
+      <button class="option-btn" onclick="answer(this,false,'q9')"><span class="option-letter">C</span>ADCY8 blocks opioid receptors, making medications like buprenorphine ineffective</button>
+      <button class="option-btn" onclick="answer(this,false,'q9')"><span class="option-letter">D</span>ADCY8 is only relevant in patients who also use nicotine</button>
+    </div>
+    <div class="explanation" id="exp-q9"><strong>Correct — B.</strong> The ADCY8 gene becomes upregulated during chronic morphine use — a process known as supersensitization — which increases neuronal excitability and tolerance (Kim et al., 2024). This shift changes a patient's cellular "set point" for homeostasis, requiring precise pharmacological calibration in Medication-Assisted Treatment (MAT) rather than a one-size-fits-all dose.</div>
+    <button class="next-btn" id="next-q9" onclick="nextQ(10)">Next Question →</button>
+  </div>
+
+  <!-- Q10 -->
+  <div class="question-card" id="q10">
+    <div class="q-number">Question 10</div>
+    <span class="q-category cat-pharma">Pharmacology</span>
+    <div class="q-text">An MRI study of 32 heroin-disorder patients and 21 healthy controls showed what key finding about the nucleus accumbens?</div>
+    <div class="options">
+      <button class="option-btn" onclick="answer(this,false,'q10')"><span class="option-letter">A</span>It was smaller in heroin users due to long-term dopamine depletion</button>
+      <button class="option-btn" onclick="answer(this,false,'q10')"><span class="option-letter">B</span>It showed no difference between healthy controls and heroin users</button>
+      <button class="option-btn" onclick="answer(this,false,'q10')"><span class="option-letter">C</span>It was more active in healthy controls when viewing natural reward images</button>
+      <button class="option-btn" onclick="answer(this,true,'q10')"><span class="option-letter">D</span>It showed greater activation in heroin users specifically when viewing drug-related images, linking psychological impulse to reward pathway activity</button>
+    </div>
+    <div class="explanation" id="exp-q10"><strong>Correct — D.</strong> In the study, MRIs were used to measure neural activity as participants viewed drug-related, neutral, or natural reward images. Among heroin addicts, there was greater activity in the nucleus accumbens — the brain's reward and motivation center — specifically in response to drug-related images. This directly links psychological impulse to neural reward pathways (Huang et al., 2024).</div>
+    <button class="next-btn" id="next-q10" onclick="showResults()">See Results →</button>
+  </div>
+
+  <!-- RESULTS -->
+  <div id="resultsScreen">
+    <div class="section-header" style="text-align:center;margin-bottom:0.4rem">Quiz Complete</div>
+    <div class="score-ring-wrap">
+      <svg viewBox="0 0 120 120">
+        <circle class="ring-bg"   cx="60" cy="60" r="52"/>
+        <circle class="ring-fill" id="ringFill" cx="60" cy="60" r="52"/>
+      </svg>
+      <div class="score-label">
+        <div class="score-num" id="finalScore">0</div>
+        <div class="score-denom">out of 10</div>
+      </div>
+    </div>
+    <div class="result-msg" id="resultMsg">Great work!</div>
+    <div class="result-sub" id="resultSub">Here's how you did by category.</div>
+    <div class="result-breakdown">
+      <div class="rb-item" style="border-left-color:#f5a623">
+        <div class="rb-cat">Dopamine Signaling</div>
+        <div class="rb-score" id="rb-dopamine" style="color:#f5a623">—</div>
+      </div>
+      <div class="rb-item" style="border-left-color:#7b5ea7">
+        <div class="rb-cat">Anti-Reward / Genetics</div>
+        <div class="rb-score" id="rb-psych" style="color:#7b5ea7">—</div>
+      </div>
+      <div class="rb-item" style="border-left-color:#30c97e">
+        <div class="rb-cat">Public Health</div>
+        <div class="rb-score" id="rb-pubhealth" style="color:#30c97e">—</div>
+      </div>
+      <div class="rb-item" style="border-left-color:#3a9dff">
+        <div class="rb-cat">Pharmacology</div>
+        <div class="rb-score" id="rb-pharma" style="color:#3a9dff">—</div>
+      </div>
+    </div>
+    <button class="restart-btn" onclick="restartQuiz()">↺ Retake Quiz</button>
+  </div>
+
+</div>
+
+<script>
+const categories = {
+  q1:'dopamine', q2:'dopamine',
+  q3:'psych', q4:'psych', q5:'psych', q6:'psych',
+  q7:'pubhealth', q8:'pubhealth',
+  q9:'pharma', q10:'pharma'
+};
+let score = 0;
+let catScores = { dopamine:[0,2], psych:[0,4], pubhealth:[0,2], pharma:[0,2] };
+
+function answer(btn, isCorrect, qid) {
+  const card = document.getElementById(qid);
+  card.querySelectorAll('.option-btn').forEach(b => {
+    b.disabled = true;
+    if (b.getAttribute('onclick').includes('true')) b.classList.add('correct');
+  });
+  if (!isCorrect) btn.classList.add('wrong');
+  else { score++; catScores[categories[qid]][0]++; }
+  document.getElementById('scoreLabel').textContent = 'Score: ' + score;
+  document.getElementById('exp-' + qid).classList.add('show');
+  document.getElementById('next-' + qid).classList.add('show');
+}
+
+function nextQ(num) {
+  document.getElementById('q' + (num-1)).classList.remove('active');
+  document.getElementById('q' + num).classList.add('active');
+  document.getElementById('progressFill').style.width = ((num-1)/10*100) + '%';
+  document.getElementById('progressLabel').textContent = 'Question ' + num + ' of 10';
+  document.getElementById('q' + num).scrollIntoView({ behavior:'smooth', block:'center' });
+}
+
+function showResults() {
+  document.getElementById('q10').classList.remove('active');
+  document.getElementById('progressFill').style.width = '100%';
+  document.getElementById('progressLabel').textContent = 'Complete!';
+  const rs = document.getElementById('resultsScreen');
+  rs.classList.add('show');
+  document.getElementById('finalScore').textContent = score;
+  const circ = 2 * Math.PI * 52;
+  const ring = document.getElementById('ringFill');
+  ring.style.strokeDasharray = circ;
+  ring.style.strokeDashoffset = circ;
+  setTimeout(() => { ring.style.strokeDashoffset = circ - (score/10)*circ; }, 100);
+  ring.style.stroke = score >= 8 ? '#30c97e' : score >= 5 ? '#f5a623' : '#e05c6a';
+  const msgs = [
+    [9,10,'Excellent!','You clearly have a strong grasp of the Chr8–OUD connection.'],
+    [7,8,'Well Done!','Strong understanding. Review any missed questions to fill the gaps.'],
+    [5,6,'Good Effort','Solid foundation — focus on the categories where you dropped points.'],
+    [0,4,'Keep Studying','Review the other tabs and try again — you\'ve got this!']
+  ];
+  for (const [lo,hi,t,s] of msgs) {
+    if (score >= lo && score <= hi) {
+      document.getElementById('resultMsg').textContent = t;
+      document.getElementById('resultSub').textContent = s;
+      break;
+    }
+  }
+  for (const [cat,[got,total]] of Object.entries(catScores)) {
+    document.getElementById('rb-' + cat).textContent = got + ' / ' + total + ' correct';
+  }
+  rs.scrollIntoView({ behavior:'smooth', block:'start' });
+}
+
+function restartQuiz() {
+  score = 0;
+  catScores = { dopamine:[0,2], psych:[0,4], pubhealth:[0,2], pharma:[0,2] };
+  document.getElementById('scoreLabel').textContent = 'Score: 0';
+  document.getElementById('progressLabel').textContent = 'Question 1 of 10';
+  document.getElementById('progressFill').style.width = '0%';
+  document.getElementById('resultsScreen').classList.remove('show');
+  for (let i = 1; i <= 10; i++) {
+    const card = document.getElementById('q' + i);
+    card.classList.remove('active');
+    card.querySelectorAll('.option-btn').forEach(b => { b.disabled = false; b.classList.remove('correct','wrong'); });
+    document.getElementById('exp-q' + i).classList.remove('show');
+    document.getElementById('next-q' + i).classList.remove('show');
+  }
+  document.getElementById('q1').classList.add('active');
+  window.scrollTo({ top:0, behavior:'smooth' });
+}
+</script>
+</body>
+</html>

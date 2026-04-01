@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chromosome 8 & OUD | Genomic Explorer</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;1,9..144,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">CHR8 &amp; OUD</div>
+  <div class="nav-tabs">
+    <a class="nav-tab active" href="index.html">Home</a>
+    <a class="nav-tab"        href="Quiz.html">Quiz Practice</a>
+    <a class="nav-tab"        href="OUD.html">Overview of OUD</a>
+    <a class="nav-tab"        href="Dopamine.html">Dopamine / Withdrawal / Stress</a>
+    <a class="nav-tab"        href="Expression.html">Gene Expression</a>
+    <a class="nav-tab"        href="Sources.html">Sources</a>
+  </div>
+</nav>
+
+
+<!-- ============================================================
+     HERO
+     ============================================================ -->
+<section class="hero">
+  <div class="hero-text fade-in">
+    <h1>Human <span>Chromosome 8</span> &amp; Opioid Use Disorder</h1>
+  </div>
+
+  <div class="chrom-container fade-in">
+    <div class="chrom-title">Chromosome 8 — Key OUD-Associated Genes</div>
+    <svg id="chromSVG" viewBox="0 0 220 420" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="chromGrad" x1="0" x2="1" y1="0" y2="0">
+          <stop offset="0%"   stop-color="#1a2d4a"/>
+          <stop offset="50%"  stop-color="#223352"/>
+          <stop offset="100%" stop-color="#1a2d4a"/>
+        </linearGradient>
+        <filter id="glow">
+          <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+          <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+      <rect x="82" y="20"  width="56" height="148" rx="28" fill="url(#chromGrad)" stroke="#2a4a70" stroke-width="1.5"/>
+      <ellipse cx="110" cy="168" rx="22" ry="14" fill="#0b1220" stroke="#3a9dff" stroke-width="1.5"/>
+      <rect x="82" y="168" width="56" height="230" rx="28" fill="url(#chromGrad)" stroke="#2a4a70" stroke-width="1.5"/>
+      <rect x="82" y="55"  width="56" height="8"  fill="rgba(255,255,255,0.06)" rx="2"/>
+      <rect x="82" y="80"  width="56" height="12" fill="rgba(255,255,255,0.08)" rx="2"/>
+      <rect x="82" y="110" width="56" height="8"  fill="rgba(255,255,255,0.05)" rx="2"/>
+      <rect x="82" y="200" width="56" height="10" fill="rgba(255,255,255,0.07)" rx="2"/>
+      <rect x="82" y="240" width="56" height="14" fill="rgba(255,255,255,0.09)" rx="2"/>
+      <rect x="82" y="300" width="56" height="8"  fill="rgba(255,255,255,0.06)" rx="2"/>
+      <rect x="82" y="340" width="56" height="10" fill="rgba(255,255,255,0.08)" rx="2"/>
+      <!-- NRG1 — 8p12 -->
+      <g style="cursor:pointer" onclick="openGene('NRG1')">
+        <line x1="82" y1="95" x2="48" y2="95" stroke="#30c97e" stroke-width="1.5"/>
+        <circle cx="48" cy="95" r="5" fill="#30c97e" filter="url(#glow)"/>
+        <text x="-2" y="92"  font-family="Space Mono" font-size="7.5" fill="#30c97e">NRG1</text>
+        <text x="-2" y="101" font-family="Space Mono" font-size="6"   fill="#30c97e" opacity="0.7">8p12</text>
+      </g>
+      <!-- CHRNA6 — 8p11 -->
+      <g style="cursor:pointer" onclick="openGene('CHRNA6')">
+        <line x1="82" y1="138" x2="48" y2="138" stroke="#7b5ea7" stroke-width="1.5"/>
+        <circle cx="48" cy="138" r="5" fill="#7b5ea7" filter="url(#glow)"/>
+        <text x="-2" y="135" font-family="Space Mono" font-size="7.5" fill="#7b5ea7">CHRNA6</text>
+        <text x="-2" y="144" font-family="Space Mono" font-size="6"   fill="#7b5ea7" opacity="0.7">8p11</text>
+      </g>
+      <!-- OPRK1 — 8q11 -->
+      <g style="cursor:pointer" onclick="openGene('OPRK1')">
+        <line x1="138" y1="200" x2="172" y2="200" stroke="#3a9dff" stroke-width="1.5"/>
+        <circle cx="172" cy="200" r="5" fill="#3a9dff" filter="url(#glow)"/>
+        <text x="179" y="197" font-family="Space Mono" font-size="7.5" fill="#3a9dff">OPRK1</text>
+        <text x="179" y="206" font-family="Space Mono" font-size="6"   fill="#3a9dff" opacity="0.7">8q11</text>
+      </g>
+      <!-- CRHBP — 8q13 -->
+      <g style="cursor:pointer" onclick="openGene('CRHBP')">
+        <line x1="138" y1="248" x2="172" y2="248" stroke="#f5a623" stroke-width="1.5"/>
+        <circle cx="172" cy="248" r="5" fill="#f5a623" filter="url(#glow)"/>
+        <text x="179" y="245" font-family="Space Mono" font-size="7.5" fill="#f5a623">CRHBP</text>
+        <text x="179" y="254" font-family="Space Mono" font-size="6"   fill="#f5a623" opacity="0.7">8q13</text>
+      </g>
+      <!-- ADCY8 — 8q24 -->
+      <g style="cursor:pointer" onclick="openGene('ADCY8')">
+        <line x1="138" y1="335" x2="172" y2="335" stroke="#e05c6a" stroke-width="1.5"/>
+        <circle cx="172" cy="335" r="5" fill="#e05c6a" filter="url(#glow)"/>
+        <text x="179" y="332" font-family="Space Mono" font-size="7.5" fill="#e05c6a">ADCY8</text>
+        <text x="179" y="341" font-family="Space Mono" font-size="6"   fill="#e05c6a" opacity="0.7">8q24</text>
+      </g>
+      <text x="110" y="171" font-family="Space Mono" font-size="7" fill="#3a9dff" text-anchor="middle">CEN</text>
+      <text x="110" y="40"  font-family="Space Mono" font-size="8" fill="#6a86a8" text-anchor="middle">p arm</text>
+      <text x="110" y="380" font-family="Space Mono" font-size="8" fill="#6a86a8" text-anchor="middle">q arm</text>
+    </svg>
+    <div class="gene-legend">
+      <div class="gene-tag" onclick="openGene('NRG1')"  ><div class="gene-dot" style="background:var(--gene4)"></div>NRG1</div>
+      <div class="gene-tag" onclick="openGene('CHRNA6')"><div class="gene-dot" style="background:var(--gene2)"></div>CHRNA6</div>
+      <div class="gene-tag" onclick="openGene('OPRK1')" ><div class="gene-dot" style="background:var(--gene1)"></div>OPRK1</div>
+      <div class="gene-tag" onclick="openGene('CRHBP')" ><div class="gene-dot" style="background:var(--gene5)"></div>CRHBP</div>
+      <div class="gene-tag" onclick="openGene('ADCY8')" ><div class="gene-dot" style="background:var(--gene3)"></div>ADCY8</div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ============================================================
+     GENE EXPLORER
+     ============================================================ -->
+<section id="geneExplorer" class="fade-in">
+  <div class="section-header">Gene Explorer</div>
+  <h2 class="section-title">Click a Gene to Explore</h2>
+  <div class="gene-cards">
+
+    <div class="gene-card" onclick="openGene('OPRK1')" style="border-color:rgba(58,157,255,0.3)">
+      <div style="position:absolute;top:0;left:0;right:0;height:3px;background:var(--gene1)"></div>
+      <div class="gname" style="color:var(--gene1)">OPRK1</div>
+      <div class="gloc">8q11 · Kappa Opioid Receptor</div>
+      <div class="gdesc">Encodes the Kappa Opioid Receptor (KOR). Variants contribute to drug addiction risk; T-allele carriers experience adverse effects when discontinuing opioids.</div>
+      <div class="gclick">→ Explore gene</div>
+    </div>
+
+    <div class="gene-card" onclick="openGene('CHRNA6')" style="border-color:rgba(123,94,167,0.3)">
+      <div style="position:absolute;top:0;left:0;right:0;height:3px;background:var(--gene2)"></div>
+      <div class="gname" style="color:var(--gene2)">CHRNA6</div>
+      <div class="gloc">8p11 · Nicotinic Receptor Subunit</div>
+      <div class="gdesc">Part of the CHRNB3-CHRNA6 cluster on chromosome 8. Encodes proteins on mesolimbic dopamine neurons; variants alter dopamine release and link nicotine to opioid dependence.</div>
+      <div class="gclick">→ Explore gene</div>
+    </div>
+
+    <div class="gene-card" onclick="openGene('ADCY8')" style="border-color:rgba(224,92,106,0.3)">
+      <div style="position:absolute;top:0;left:0;right:0;height:3px;background:var(--gene3)"></div>
+      <div class="gname" style="color:var(--gene3)">ADCY8</div>
+      <div class="gloc">8q24 · Adenylyl Cyclase 8</div>
+      <div class="gdesc">Encodes a calmodulin-dependent adenylyl cyclase that uses calcium signaling for cAMP production. Upregulated during chronic morphine use — a process known as supersensitization.</div>
+      <div class="gclick">→ Explore gene</div>
+    </div>
+
+    <div class="gene-card" onclick="openGene('NRG1')" style="border-color:rgba(48,201,126,0.3)">
+      <div style="position:absolute;top:0;left:0;right:0;height:3px;background:var(--gene4)"></div>
+      <div class="gname" style="color:var(--gene4)">NRG1</div>
+      <div class="gloc">8p12 · Neuregulin 1</div>
+      <div class="gdesc">Associated with addiction vulnerability and psychiatric comorbidities including schizophrenia and bipolar disorder — conditions with shared genetic loci linked to OUD risk.</div>
+      <div class="gclick">→ Explore gene</div>
+    </div>
+
+    <div class="gene-card" onclick="openGene('CRHBP')" style="border-color:rgba(245,166,35,0.3)">
+      <div style="position:absolute;top:0;left:0;right:0;height:3px;background:var(--gene5)"></div>
+      <div class="gname" style="color:var(--gene5)">CRHBP</div>
+      <div class="gloc">8q13 · CRH Binding Protein</div>
+      <div class="gdesc">Expressed in Sst+ interneurons of the basolateral amygdala. Knockdown reduces cocaine self-administration but increases oxycodone intake — balancing stimulant vs. opioid reinforcement.</div>
+      <div class="gclick">→ Explore gene</div>
+    </div>
+
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ============================================================
+     NEUROLOGY — NT TABLE
+     ============================================================ -->
+<section id="neuroSection" class="fade-in">
+  <div class="section-header">Neurology Explorer</div>
+  <h2 class="section-title">Brain Activity — Normal vs. OUD</h2>
+
+  <div class="neuro-compare-table">
+    <div class="nct-header">
+      <div class="nct-cell nct-label-col">Neurotransmitter / Hormone</div>
+      <div class="nct-cell nct-region-col">Brain Region / System</div>
+      <div class="nct-cell nct-healthy-col">✓ Healthy</div>
+      <div class="nct-cell nct-oud-col">⚠ OUD</div>
+      <div class="nct-cell nct-note-col">Significance</div>
+    </div>
+
+    <div class="nct-row">
+      <div class="nct-cell nct-label-col"><span class="nt-dot" style="background:#f5a623"></span><span class="nt-name">Dopamine (DA)</span></div>
+      <div class="nct-cell nct-region-col nct-region">VTA → NAcc (Mesolimbic)</div>
+      <div class="nct-cell nct-healthy-col"><span class="arrow-neutral">↔</span> Baseline phasic release</div>
+      <div class="nct-cell nct-oud-col"><span class="arrow-up">↑↑↑</span> Acute surge; <span class="arrow-down">↓↓</span> Chronic baseline</div>
+      <div class="nct-cell nct-note-col">Opioids silence VTA GABA neurons, flooding the NAcc with dopamine. Chronic use creates a low-dopamine state — anhedonia (Branco et al., 2025)</div>
+    </div>
+
+    <div class="nct-row">
+      <div class="nct-cell nct-label-col"><span class="nt-dot" style="background:#7b5ea7"></span><span class="nt-name">Dynorphin / KOR</span></div>
+      <div class="nct-cell nct-region-col nct-region">NAcc · Striatum · Amygdala</div>
+      <div class="nct-cell nct-healthy-col"><span class="arrow-neutral">↔</span> Limits DA overflow; mood balance</div>
+      <div class="nct-cell nct-oud-col"><span class="arrow-up">↑</span> Upregulated; activates OPRK1</div>
+      <div class="nct-cell nct-note-col">Dynorphin activates KOR (OPRK1), suppressing dopamine and producing dysphoria, stress, and the anti-reward state (Wen et al., 2023)</div>
+    </div>
+
+    <div class="nct-row">
+      <div class="nct-cell nct-label-col"><span class="nt-dot" style="background:#3a9dff"></span><span class="nt-name">Serotonin (5-HT)</span></div>
+      <div class="nct-cell nct-region-col nct-region">Raphe nuclei → Limbic system</div>
+      <div class="nct-cell nct-healthy-col"><span class="arrow-neutral">↔</span> Stable mood regulation</div>
+      <div class="nct-cell nct-oud-col"><span class="arrow-down">↓</span> Disrupted; mood destabilized</div>
+      <div class="nct-cell nct-note-col">KORs that control dopamine also alter serotonin transport, contributing to irritability, sadness, and impulsive behavior (Thompson et al., 2021)</div>
+    </div>
+
+    <div class="nct-row">
+      <div class="nct-cell nct-label-col"><span class="nt-dot" style="background:#f0a0c0"></span><span class="nt-name">CRH (Corticotropin-RH)</span></div>
+      <div class="nct-cell nct-region-col nct-region">Hypothalamus, BNST, Amygdala</div>
+      <div class="nct-cell nct-healthy-col"><span class="arrow-neutral">↔</span> Buffered by CRHBP (8q13)</div>
+      <div class="nct-cell nct-oud-col"><span class="arrow-up">↑↑</span> Unbuffered; CRHBP variants reduce sequestration</div>
+      <div class="nct-cell nct-note-col">During withdrawal, amygdala and BNST release more CRF, producing Hyperkatifeia — heightened sensitivity to emotional pain (Koob et al., 2023)</div>
+    </div>
+
+    <div class="nct-row nct-row-last">
+      <div class="nct-cell nct-label-col"><span class="nt-dot" style="background:#d4a050"></span><span class="nt-name">Norepinephrine (NE)</span></div>
+      <div class="nct-cell nct-region-col nct-region">Locus Coeruleus → PFC, AMY</div>
+      <div class="nct-cell nct-healthy-col"><span class="arrow-neutral">↔</span> Normal arousal / alertness</div>
+      <div class="nct-cell nct-oud-col"><span class="arrow-down">↓</span> Suppressed during use; <span class="arrow-up">↑↑↑</span> Storm in withdrawal</div>
+      <div class="nct-cell nct-note-col">LC suppression during opioid use; hyperactivation in withdrawal causes palpitations, sweating, anxiety, and insomnia. Repeated stress trains the LC to mimic withdrawal states</div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ============================================================
+     PSYCHOLOGY
+     ============================================================ -->
+<section id="psychSection" class="fade-in">
+  <div class="section-header">Psychology</div>
+  <h2 class="section-title">Healthy vs. OUD Patient</h2>
+  <div class="compare-grid">
+
+    <div class="compare-card healthy">
+      <h3>✓ Healthy Individual</h3>
+      <div class="compare-item">
+        <h4>Reward Processing</h4>
+        <p>Normal dopamine signaling in the mesolimbic system. Natural rewards produce appropriate NAcc activation and pleasure responses (Strickland et al., 2022).</p>
+      </div>
+      <div class="compare-item">
+        <h4>Stress Response</h4>
+        <p>CRHBP (Chr 8q13) sequesters free CRH, buffering the stress response. Cortisol returns to baseline after stressors resolve.</p>
+      </div>
+      <div class="compare-item">
+        <h4>Impulse Control</h4>
+        <p>Prefrontal cortex maintains executive control over reward-induced behaviors and resists impulsive drug experimentation.</p>
+      </div>
+      <div class="compare-item">
+        <h4>Psychiatric Risk</h4>
+        <p>Without shared genetic loci between mood disorders and OUD, baseline vulnerability to substance use is low.</p>
+      </div>
+    </div>
+
+    <div class="compare-card oud">
+      <h3>⚠ OUD Patient</h3>
+      <div class="compare-item">
+        <h4>Reward Processing</h4>
+        <p>Opioids rewire neural reward pathways — individuals with heightened reward sensitivity experience stronger reinforcement from opioids, while natural rewards feel anhedonic (Dagher et al., 2024).</p>
+      </div>
+      <div class="compare-item">
+        <h4>Stress Response</h4>
+        <p>Chronic stress activates neurobiological systems influencing addiction pathways. CRHBP variants reduce CRH buffering, making stress-induced craving disproportionately intense (López Lloreda, 2024).</p>
+      </div>
+      <div class="compare-item">
+        <h4>Impulse Control</h4>
+        <p>High impulsivity — measured through behavioral tests — predicts drug experimentation. PFC control systems become less effective at reducing reward-induced behaviors over time.</p>
+      </div>
+      <div class="compare-item">
+        <h4>Psychiatric Risk</h4>
+        <p>Strong comorbidity with schizophrenia and depression. Shared genetic loci on Chr 8 (NRG1, OPRK1) contribute to vulnerability to both psychiatric disorders and OUD (Mathis et al., 2025).</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ============================================================
+     PHARMACY
+     ============================================================ -->
+<section id="pharmSection" class="fade-in">
+  <div class="section-header">Pharmacy</div>
+  <h2 class="section-title">Treatment &amp; Pharmacological Signaling</h2>
+  <div class="pathway-diagram">
+    <div class="pathway-flow">
+      <div class="pf-node"><div class="pf-title">Opioid Drug</div><div class="pf-name">Morphine / Fentanyl<br/>Heroin</div></div>
+      <div class="pf-arrow">→</div>
+      <div class="pf-node"><div class="pf-title">Receptor (MOR / OPRK1)</div><div class="pf-name">GPCR activation<br/>Gi/Go coupling</div></div>
+      <div class="pf-arrow">→</div>
+      <div class="pf-node"><div class="pf-title">ADCY8 Suppressed</div><div class="pf-name">↓ cAMP<br/>Acute effect</div></div>
+      <div class="pf-arrow">→</div>
+      <div class="pf-node"><div class="pf-title">ADCY8 Upregulated</div><div class="pf-name">Supersensitization<br/>Tolerance ↑</div></div>
+      <div class="pf-arrow">→</div>
+      <div class="pf-node"><div class="pf-title">Cessation</div><div class="pf-name">cAMP rebound<br/>Withdrawal storm</div></div>
+    </div>
+    <div class="pharm-details">
+      <div class="pharm-detail">
+        <h4>Medication-Assisted Treatment (MAT)</h4>
+        <p>Treatment has shifted toward MAT using partial agonists like buprenorphine to stabilize neurochemistry. Success is heavily dictated by Chr 8 genetic markers — ADCY8 supersensitization raises the cellular set point, requiring precise pharmacological calibration (Kim et al., 2024).</p>
+      </div>
+      <div class="pharm-detail" style="border-left-color:var(--accent2)">
+        <h4>CYP450 Metabolic Variability</h4>
+        <p>CYP3A4 and CYP2D6 isoenzymes metabolize opioids, but genetic polymorphisms create significant variability. Poor metabolizers face toxic accumulation; ultrarapid metabolizers never reach therapeutic levels — making pharmacogenetic testing a critical safety step (Al-Eitan et al., 2021; CPIC, 2021).</p>
+      </div>
+      <div class="pharm-detail" style="border-left-color:var(--accent3)">
+        <h4>Relapse &amp; Genetic Ethics</h4>
+        <p>OPRK1 variants block natural reward signals driving relapse; CHRNA6 variants link nicotine to heightened opioid cravings (Mathis et al., 2025). Pharmacogenomic data also raises ethical concerns — genetic markers like NRG1 and CRHBP must be protected from discrimination by insurers or employers (CPIC, 2021).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     GENE DETAIL MODAL
+     ============================================================ -->
+<div class="modal-overlay" id="geneModal" onclick="closeGeneModal(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+
+<script>
+const geneData = {
+  OPRK1: {
+    color:    '#3a9dff',
+    location: '8q11',
+    full:     'Opioid Receptor Kappa 1',
+    overview: 'OPRK1 encodes the Kappa Opioid Receptor (KOR), which plays a role in stress, reward, and withdrawal pathways. Variants in OPRK1 on chromosome 8 contribute to drug addiction risk. A cross-ancestry meta-analysis of OUD diagnosis identified variants in OPRK1 on chromosome 8 as significantly associated with opioid dependence (Kember et al., 2022).',
+    function: 'KOR activation depresses mesolimbic dopamine nervous system signaling, producing dysphoria and stress responses that match depressive disorder symptoms. The 36G>T SNP in OPRK1, found at higher frequency in heroin-dependent individuals, alters receptor function via mRNA stability changes — lowering the sensitivity threshold for opioid dependence under chronic stress or drug exposure (Al-Eitan et al., 2021).',
+    oud_link: 'T-allele carriers of OPRK1 experience adverse effects when trying to discontinue opioids (Greenwald et al., 2025). OPRK1 variants can block natural reward signals, driving relapse. This is a biologically significant link between opioid addiction vulnerability and mood dysfunction.'
+  },
+  CHRNA6: {
+    color:    '#7b5ea7',
+    location: '8p11',
+    full:     'Cholinergic Receptor Nicotinic Alpha-6',
+    overview: 'CHRNA6 is part of the CHRNB3-CHRNA6 nicotinic receptor cluster on chromosome 8. It encodes proteins expressed on mesolimbic dopamine neurons, shaping how the brain responds to nicotine and cocaine. Polymorphisms within CHRNB3 are associated with nicotine dependence and related phenotypes in multiple populations (Cai et al., 2022).',
+    function: 'Variants such as rs892413 in CHRNB3 alter receptor function and expression, changing dopamine release in response to drugs and altering reinforcement, craving, and progression to dependence. CHRNA6 variants link nicotine use to heightened opioid cravings through shared mesolimbic dopamine circuitry.',
+    oud_link: 'CHRNA6 variants complicate OUD treatment by linking nicotine use to heightened opioid cravings (Mathis et al., 2025). The tobacco-opioid comorbidity seen clinically is in part explained by this shared genetic architecture on chromosome 8p11.'
+  },
+  ADCY8: {
+    color:    '#e05c6a',
+    location: '8q24',
+    full:     'Adenylyl Cyclase Type 8',
+    overview: 'ADCY8 encodes a calmodulin-dependent adenylyl cyclase isoform that uses calcium signaling for cAMP production in neurons. Polymorphisms in ADCY8 contribute to autism spectrum disorder, bipolar disorder, dissociative disorder, schizophrenia, depression, and alcoholism (Ostrom et al., 2022).',
+    function: 'Because cAMP signaling regulates transcription, ADCY8\'s influence on morphine response shows it shapes long-term adaptations to stress and arousal circuits. The ADCY8 gene becomes upregulated during chronic morphine use — a process known as supersensitization — which increases neuronal excitability and tolerance (Kim et al., 2024).',
+    oud_link: 'ADCY8 supersensitization raises a patient\'s cellular set point for homeostasis, requiring precise pharmacological calibration in MAT. This shift is a key reason why MAT dosing must be individualized based on a patient\'s degree of neuroadaptation.'
+  },
+  NRG1: {
+    color:    '#30c97e',
+    location: '8p12',
+    full:     'Neuregulin 1',
+    overview: 'NRG1 is located on chromosome 8p12 and is associated with addiction vulnerability and psychiatric comorbidities. Multiple studies have proven a strong connection between mental health disorders such as schizophrenia and depression and opioid abuse (Mathis et al., 2025).',
+    function: 'Genome analyses have shown that specific shared genetic loci — including NRG1 — contribute to higher vulnerability to developing opioid addiction in individuals who have already developed certain psychological disorders. NRG1 represents a biological intersection between psychiatric risk and OUD susceptibility.',
+    oud_link: 'NRG1 is one of the genetic markers that raises ethical concerns regarding genetic discrimination — the medical community must advocate for strict privacy protocols to ensure genetic data remains a clinical tool rather than a label for biological vulnerability (CPIC, 2021).'
+  },
+  CRHBP: {
+    color:    '#f5a623',
+    location: '8q13',
+    full:     'Corticotropin-Releasing Hormone Binding Protein',
+    overview: 'CRHBP alters the brain\'s stress system in the Basolateral Amygdala (BLA). Its expression is specifically restricted to a subset of Sst+ interneurons in the BLA, giving it a unique role in modulating local inhibitory circuits (Wood et al., 2025).',
+    function: 'Knocking down Crhbp in the BLA reduces cocaine self-administration, showing that normal CRHBP signaling helps maintain stimulant seeking. In contrast, the knockdown increased oxycodone intake — showing CRHBP normally restrains opioid reinforcement and relapse vulnerability. These opposing effects show Crhbp maintains a balance between negative affect and motivation for cocaine vs. oxycodone.',
+    oud_link: 'CRHBP is one of the Chr 8 markers raising ethical concerns in precision medicine — insurers or employers accessing CRHBP status could use it as a label for biological vulnerability to stress and addiction rather than as a clinical optimization tool (CPIC, 2021).'
+  }
+};
+
+function openGene(name) {
+  const g = geneData[name];
+  document.getElementById('modalContent').innerHTML = `
+    <h2 style="color:${g.color}">${name}</h2>
+    <div class="modal-loc">${g.full} &nbsp;·&nbsp; ${g.location}</div>
+    <div class="modal-section"><h4>Overview</h4><p>${g.overview}</p></div>
+    <div class="modal-section"><h4>Molecular Function in OUD</h4><p>${g.function}</p></div>
+    <div class="modal-section"><h4>Clinical Relevance</h4><p>${g.oud_link}</p></div>
+  `;
+  document.getElementById('geneModal').classList.add('open');
+}
+function closeModal() { document.getElementById('geneModal').classList.remove('open'); }
+function closeGeneModal(e) { if (e.target === document.getElementById('geneModal')) closeModal(); }
+
+const observer = new IntersectionObserver(
+  entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }),
+  { threshold: 0.1 }
+);
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>

@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gene Expression | CHR8 & OUD</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;1,9..144,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+.expr-wrap {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 100px 4vw 6rem;
+}
+
+.expr-hero { margin-bottom: 2.5rem; }
+.expr-hero h1 {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700; color: #fff;
+  letter-spacing: -0.02em; line-height: 1.1; margin-bottom: 0.6rem;
+}
+.expr-hero p { font-size: 0.95rem; color: var(--muted); line-height: 1.8; max-width: 700px; }
+
+/* LEGEND */
+.legend {
+  display: flex; gap: 1.5rem; flex-wrap: wrap;
+  margin-bottom: 2.2rem; align-items: center;
+}
+.legend-item { display: flex; align-items: center; gap: 0.4rem; font-size: 0.82rem; color: var(--muted); }
+.lpill {
+  font-size: 0.65rem; font-weight: 700; padding: 0.15rem 0.6rem;
+  border-radius: 20px; letter-spacing: 0.04em; text-transform: uppercase;
+}
+.lpill-up   { background: rgba(224,92,106,0.15); color: #e05c6a; border: 1px solid rgba(224,92,106,0.4); }
+.lpill-down { background: rgba(58,157,255,0.15);  color: #3a9dff; border: 1px solid rgba(58,157,255,0.35); }
+
+/* GENE CARDS */
+.gene-cards-wrap { display: flex; flex-direction: column; gap: 1.4rem; }
+
+.gene-expr-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 16px; overflow: hidden;
+  opacity: 0; transform: translateY(18px);
+  transition: opacity 0.5s, transform 0.5s, border-color 0.2s, box-shadow 0.2s;
+}
+.gene-expr-card.visible { opacity: 1; transform: translateY(0); }
+.gene-expr-card:hover { border-color: rgba(58,157,255,0.3); box-shadow: var(--glow); }
+
+/* Card header */
+.gec-header {
+  display: flex; align-items: center; gap: 1rem;
+  padding: 1rem 1.4rem; border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+.gec-name {
+  font-family: 'Fraunces', serif; font-size: 1.4rem; font-weight: 700; min-width: 90px;
+}
+.gec-full { font-size: 0.88rem; color: var(--muted); flex: 1; }
+.gec-locus {
+  font-size: 0.72rem; color: var(--muted); padding: 0.2rem 0.6rem;
+  border: 1px solid var(--border); border-radius: 6px; white-space: nowrap;
+}
+.gec-state {
+  font-size: 0.65rem; font-weight: 700; letter-spacing: 0.05em;
+  text-transform: uppercase; padding: 0.25rem 0.75rem;
+  border-radius: 20px; white-space: nowrap;
+}
+.state-up   { background: rgba(224,92,106,0.15); color: #e05c6a; border: 1px solid rgba(224,92,106,0.4); }
+.state-down { background: rgba(58,157,255,0.15);  color: #3a9dff; border: 1px solid rgba(58,157,255,0.35); }
+
+/* Three columns */
+.gec-cols {
+  display: grid; grid-template-columns: 1fr 1fr 1fr;
+}
+.gec-col {
+  padding: 1.1rem 1.3rem; border-right: 1px solid var(--border);
+}
+.gec-col:last-child { border-right: none; }
+.gec-col-title {
+  font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase;
+  font-weight: 700; margin-bottom: 0.8rem;
+}
+.gec-col-title.up   { color: #e05c6a; }
+.gec-col-title.down { color: #3a9dff; }
+.gec-col-title.oud  { color: #f5a623; }
+
+.gec-list { list-style: none; display: flex; flex-direction: column; gap: 0.55rem; }
+.gec-list li {
+  display: flex; gap: 0.5rem; align-items: flex-start;
+  font-size: 0.84rem; color: var(--muted); line-height: 1.55;
+}
+.arr-up   { color: #e05c6a; font-weight: 700; flex-shrink: 0; }
+.arr-down { color: #3a9dff; font-weight: 700; flex-shrink: 0; }
+.arr-neut { color: #30c97e; font-weight: 700; flex-shrink: 0; }
+.gec-list li strong { color: var(--text); }
+
+.oud-col-bg { background: rgba(245,166,35,0.03); }
+
+@media (max-width: 860px) {
+  .gec-cols { grid-template-columns: 1fr; }
+  .gec-col { border-right: none; border-bottom: 1px solid var(--border); }
+  .gec-col:last-child { border-bottom: none; }
+  .gec-header { gap: 0.5rem; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">CHR8 &amp; OUD</div>
+  <div class="nav-tabs">
+    <a class="nav-tab"        href="index.html">Home</a>
+    <a class="nav-tab"        href="Quiz.html">Quiz Practice</a>
+    <a class="nav-tab"        href="OUD.html">Overview of OUD</a>
+    <a class="nav-tab"        href="Dopamine.html">Dopamine / Withdrawal / Stress</a>
+    <a class="nav-tab active" href="Expression.html">Gene Expression</a>
+    <a class="nav-tab"        href="Sources.html">Sources</a>
+  </div>
+</nav>
+
+<div class="expr-wrap">
+
+  <div class="expr-hero">
+    <div class="section-header">Gene Expression</div>
+    <h1>Chromosome 8 Genes in OUD</h1>
+    <p>What happens when each Chr8 gene is turned up or down — and what actually occurs in OUD patients biologically and psychologically.</p>
+  </div>
+
+  <div class="legend">
+    <div class="legend-item"><span class="lpill lpill-up">↑ Upregulated</span> more of this gene's product is made</div>
+    <div class="legend-item"><span class="lpill lpill-down">↓ Downregulated</span> less of this gene's product is made</div>
+  </div>
+
+  <div class="gene-cards-wrap">
+
+    <!-- ══ OPRK1 ══ -->
+    <div class="gene-expr-card">
+      <div class="gec-header">
+        <div class="gec-name" style="color:#3a9dff">OPRK1</div>
+        <div class="gec-full">Opioid Receptor Kappa 1 — encodes the Kappa Opioid Receptor (KOR)</div>
+        <div class="gec-locus">Chr 8q11</div>
+        <div class="gec-state state-up">↑ Upregulated in OUD</div>
+      </div>
+      <div class="gec-cols">
+        <div class="gec-col">
+          <div class="gec-col-title up">↑ When upregulated</div>
+          <ul class="gec-list">
+            <li><span class="arr-up">↑</span><span>More KOR receptors are available, so dynorphin has a stronger effect</span></li>
+            <li><span class="arr-down">↓</span><span>Dopamine release in the NAcc is more strongly suppressed</span></li>
+            <li><span class="arr-up">↑</span><span>The anti-reward state (dysphoria, stress) becomes more intense</span></li>
+          </ul>
+        </div>
+        <div class="gec-col">
+          <div class="gec-col-title down">↓ When downregulated</div>
+          <ul class="gec-list">
+            <li><span class="arr-down">↓</span><span>Fewer KOR receptors — dynorphin has less ability to suppress dopamine</span></li>
+            <li><span class="arr-up">↑</span><span>Dopamine can flow more freely in reward circuits</span></li>
+            <li><span class="arr-down">↓</span><span>Less of the counter-reward / dysphoric braking effect</span></li>
+          </ul>
+        </div>
+        <div class="gec-col oud-col-bg">
+          <div class="gec-col-title oud">In OUD — Psychological Impact</div>
+          <ul class="gec-list">
+            <li><span class="arr-up">↑</span><strong>Dysphoria &amp; emotional pain</strong> — heightened during withdrawal and abstinence (Wen et al., 2023)</li>
+            <li><span class="arr-up">↑</span><strong>Worse withdrawal</strong> — T-allele carriers experience more adverse effects when stopping opioids (Greenwald et al., 2025)</li>
+            <li><span class="arr-up">↑</span><strong>Relapse drive</strong> — the aversive state of abstinence pushes users back to opioids for relief</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ CHRNA6 ══ -->
+    <div class="gene-expr-card">
+      <div class="gec-header">
+        <div class="gec-name" style="color:#7b5ea7">CHRNA6</div>
+        <div class="gec-full">Cholinergic Receptor Nicotinic Alpha-6 — part of the CHRNB3-CHRNA6 cluster on Chr 8</div>
+        <div class="gec-locus">Chr 8p11</div>
+        <div class="gec-state state-down">↓ Downregulated in OUD</div>
+      </div>
+      <div class="gec-cols">
+        <div class="gec-col">
+          <div class="gec-col-title up">↑ When upregulated</div>
+          <ul class="gec-list">
+            <li><span class="arr-up">↑</span><span>More nicotinic receptors on VTA dopamine neurons — stronger response to nicotine and opioids</span></li>
+            <li><span class="arr-up">↑</span><span>Greater dopamine release in NAcc in response to drug use</span></li>
+            <li><span class="arr-up">↑</span><span>Stronger reinforcement and craving signals</span></li>
+          </ul>
+        </div>
+        <div class="gec-col">
+          <div class="gec-col-title down">↓ When downregulated</div>
+          <ul class="gec-list">
+            <li><span class="arr-down">↓</span><span>Fewer receptors on dopamine neurons — weaker cholinergic drive</span></li>
+            <li><span class="arr-down">↓</span><span>Less dopamine released in response to both drug and natural rewards</span></li>
+            <li><span class="arr-down">↓</span><span>Blunted reward response — contributes to anhedonia</span></li>
+          </ul>
+        </div>
+        <div class="gec-col oud-col-bg">
+          <div class="gec-col-title oud">In OUD — Psychological Impact</div>
+          <ul class="gec-list">
+            <li><span class="arr-down">↓</span><strong>Blunted baseline pleasure</strong> — natural rewards feel less satisfying</li>
+            <li><span class="arr-up">↑</span><strong>Tobacco comorbidity</strong> — CHRNA6 variants link nicotine and opioid cravings; heavy smoking is very common in OUD (Cai et al., 2022)</li>
+            <li><span class="arr-up">↑</span><strong>Craving cross-talk</strong> — nicotine use can trigger opioid craving through shared dopamine circuitry (Mathis et al., 2025)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ ADCY8 ══ -->
+    <div class="gene-expr-card">
+      <div class="gec-header">
+        <div class="gec-name" style="color:#e05c6a">ADCY8</div>
+        <div class="gec-full">Adenylyl Cyclase Type 8 — calmodulin-dependent enzyme that produces cAMP in neurons</div>
+        <div class="gec-locus">Chr 8q24</div>
+        <div class="gec-state state-up">↑ Upregulated in OUD</div>
+      </div>
+      <div class="gec-cols">
+        <div class="gec-col">
+          <div class="gec-col-title up">↑ When upregulated</div>
+          <ul class="gec-list">
+            <li><span class="arr-up">↑</span><span>ADCY8 becomes supersensitized — primed to overproduce cAMP the moment opioids are removed</span></li>
+            <li><span class="arr-up">↑</span><span>Neuronal excitability increases — neurons fire too readily</span></li>
+            <li><span class="arr-up">↑</span><span>Physical dependence is entrenched — the neuron's "set point" has shifted and now requires the drug to stay stable</span></li>
+          </ul>
+        </div>
+        <div class="gec-col">
+          <div class="gec-col-title down">↓ When downregulated</div>
+          <ul class="gec-list">
+            <li><span class="arr-down">↓</span><span>Less neuronal excitability — calmer baseline activity</span></li>
+            <li><span class="arr-down">↓</span><span>Withdrawal symptoms are less severe (shown in animal knockdown studies)</span></li>
+            <li><span class="arr-down">↓</span><span>Tolerance develops more slowly without the compensatory upregulation</span></li>
+          </ul>
+        </div>
+        <div class="gec-col oud-col-bg">
+          <div class="gec-col-title oud">In OUD — Psychological Impact</div>
+          <ul class="gec-list">
+            <li><span class="arr-up">↑</span><strong>Severe physical withdrawal</strong> — hyperalgesia, sweating, restlessness driven by neuronal overactivity (Kim et al., 2024)</li>
+            <li><span class="arr-up">↑</span><strong>Anxiety &amp; agitation</strong> — cortical hyperexcitability creates intense psychological distress on top of physical symptoms</li>
+            <li><span class="arr-up">↑</span><strong>Tolerance</strong> — the upregulated "set point" means MAT dosing must be carefully individualized</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ NRG1 ══ -->
+    <div class="gene-expr-card">
+      <div class="gec-header">
+        <div class="gec-name" style="color:#30c97e">NRG1</div>
+        <div class="gec-full">Neuregulin 1 — growth factor involved in brain development and synaptic plasticity</div>
+        <div class="gec-locus">Chr 8p12</div>
+        <div class="gec-state state-down">↓ Downregulated in OUD</div>
+      </div>
+      <div class="gec-cols">
+        <div class="gec-col">
+          <div class="gec-col-title up">↑ When upregulated</div>
+          <ul class="gec-list">
+            <li><span class="arr-up">↑</span><span>Stronger synaptic plasticity — healthier learning and memory consolidation</span></li>
+            <li><span class="arr-up">↑</span><span>Better excitation/inhibition balance in the prefrontal cortex — improved impulse control</span></li>
+            <li><span class="arr-up">↑</span><span>Healthier dopamine signaling via DAT (dopamine transporter) regulation</span></li>
+          </ul>
+        </div>
+        <div class="gec-col">
+          <div class="gec-col-title down">↓ When downregulated</div>
+          <ul class="gec-list">
+            <li><span class="arr-down">↓</span><span>Weaker GABAergic interneuron function in PFC — worse impulse control</span></li>
+            <li><span class="arr-down">↓</span><span>Drug-associated memories become harder to extinguish — cues stay potent longer</span></li>
+            <li><span class="arr-down">↓</span><span>Slower neural transmission in circuits linking PFC to limbic system</span></li>
+          </ul>
+        </div>
+        <div class="gec-col oud-col-bg">
+          <div class="gec-col-title oud">In OUD — Psychological Impact</div>
+          <ul class="gec-list">
+            <li><span class="arr-down">↓</span><strong>Extinction failure</strong> — drug cues remain very powerful triggers deep into abstinence</li>
+            <li><span class="arr-up">↑</span><strong>Psychiatric comorbidity</strong> — NRG1 variants are shared genetic loci with schizophrenia and bipolar disorder, both highly comorbid with OUD (Mathis et al., 2025)</li>
+            <li><span class="arr-down">↓</span><strong>Poor cognitive flexibility</strong> — difficulty changing behavior away from drug-seeking even when motivated to do so</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ CRHBP ══ -->
+    <div class="gene-expr-card">
+      <div class="gec-header">
+        <div class="gec-name" style="color:#f5a623">CRHBP</div>
+        <div class="gec-full">Corticotropin-Releasing Hormone Binding Protein — buffers free CRH in the stress response</div>
+        <div class="gec-locus">Chr 8q13</div>
+        <div class="gec-state state-down">↓ Downregulated in OUD</div>
+      </div>
+      <div class="gec-cols">
+        <div class="gec-col">
+          <div class="gec-col-title up">↑ When upregulated</div>
+          <ul class="gec-list">
+            <li><span class="arr-up">↑</span><span>More CRH is neutralized — the stress response is better controlled</span></li>
+            <li><span class="arr-down">↓</span><span>Lower cortisol output — HPA axis returns to normal faster after stress</span></li>
+            <li><span class="arr-down">↓</span><span>Less activation of the amygdala and BNST stress circuits</span></li>
+          </ul>
+        </div>
+        <div class="gec-col">
+          <div class="gec-col-title down">↓ When downregulated</div>
+          <ul class="gec-list">
+            <li><span class="arr-up">↑</span><span>Free CRH goes unbuffered — activates the HPA axis and limbic stress circuits without restraint</span></li>
+            <li><span class="arr-up">↑</span><span>Chronically elevated cortisol — damages PFC gray matter and hippocampal function over time</span></li>
+            <li><span class="arr-up">↑</span><span>BLA interneurons lose CRHBP modulation — opioid reinforcement and relapse vulnerability increase (Wood et al., 2025)</span></li>
+          </ul>
+        </div>
+        <div class="gec-col oud-col-bg">
+          <div class="gec-col-title oud">In OUD — Psychological Impact</div>
+          <ul class="gec-list">
+            <li><span class="arr-up">↑</span><strong>Exaggerated stress response</strong> — even mild stressors cause intense anxiety and craving in patients with CRHBP variants</li>
+            <li><span class="arr-up">↑</span><strong>Stress-induced relapse</strong> — the #1 trigger for relapse in OUD is stress; CRHBP variants make this much worse (Wood et al., 2025)</li>
+            <li><span class="arr-down">↓</span><strong>Emotional resilience</strong> — unable to return to a calm baseline after stress, leading to opioid use as self-medication</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /gene-cards-wrap -->
+</div>
+
+<script>
+const obs = new IntersectionObserver(
+  entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }),
+  { threshold: 0.06 }
+);
+document.querySelectorAll('.gene-expr-card').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>

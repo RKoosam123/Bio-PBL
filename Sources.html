@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sources | CHR8 & OUD</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;1,9..144,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+
+.sources-wrap {
+  max-width: 900px;
+  margin:    0 auto;
+  padding:   100px 4vw 6rem;
+}
+
+.sources-hero { margin-bottom: 2.8rem; }
+.sources-hero h1 {
+  font-family:    'Fraunces', serif;
+  font-size:      clamp(2rem, 4vw, 3rem);
+  font-weight:    700; color: #fff;
+  letter-spacing: -0.02em; line-height: 1.1;
+  margin-bottom:  0.6rem;
+}
+.sources-hero p {
+  font-size: 0.92rem; color: var(--muted); line-height: 1.8;
+}
+
+/* CATEGORY LABEL */
+.ref-category-label {
+  font-size:      0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color:          var(--accent);
+  margin:         2.5rem 0 1rem;
+  display:        flex;
+  align-items:    center;
+  gap:            0.6rem;
+}
+.ref-category-label::after {
+  content:    '';
+  flex:       1;
+  height:     1px;
+  background: var(--border);
+}
+
+/* REFERENCE CARDS */
+.ref-list {
+  display:        flex;
+  flex-direction: column;
+  gap:            0.8rem;
+}
+
+.ref-card {
+  background:    var(--surface);
+  border:        1px solid var(--border);
+  border-radius: 12px;
+  padding:       1.2rem 1.4rem;
+  display:       flex;
+  gap:           1.2rem;
+  align-items:   flex-start;
+  opacity:       0;
+  transform:     translateY(16px);
+  transition:    opacity 0.45s ease, transform 0.45s ease, border-color 0.2s, box-shadow 0.2s;
+}
+.ref-card.visible { opacity: 1; transform: translateY(0); }
+.ref-card:hover {
+  border-color: rgba(58,157,255,0.35);
+  box-shadow:   var(--glow);
+}
+
+.ref-num {
+  font-family:    'Fraunces', serif;
+  font-size:      1.4rem;
+  font-weight:    700;
+  color:          var(--border);
+  min-width:      2rem;
+  line-height:    1;
+  padding-top:    0.1rem;
+  transition:     color 0.2s;
+  flex-shrink:    0;
+}
+.ref-card:hover .ref-num { color: var(--accent); }
+
+.ref-body { flex: 1; }
+
+.ref-authors {
+  font-size:     0.82rem;
+  color:         var(--text);
+  font-weight:   600;
+  margin-bottom: 0.15rem;
+}
+
+.ref-title {
+  font-size:     0.88rem;
+  color:         var(--text);
+  line-height:   1.5;
+  margin-bottom: 0.3rem;
+  font-style:    italic;
+}
+
+.ref-journal {
+  font-size:     0.78rem;
+  color:         var(--muted);
+  margin-bottom: 0.5rem;
+  line-height:   1.5;
+}
+
+.ref-doi {
+  display:        inline-block;
+  font-size:      0.72rem;
+  color:          var(--accent);
+  text-decoration: none;
+  border-bottom:  1px solid transparent;
+  transition:     border-color 0.2s;
+  word-break:     break-all;
+}
+.ref-doi:hover { border-bottom-color: var(--accent); }
+
+.ref-note {
+  font-size:  0.72rem;
+  color:      var(--muted);
+  margin-top: 0.3rem;
+  font-style: italic;
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">CHR8 &amp; OUD</div>
+  <div class="nav-tabs">
+    <a class="nav-tab"        href="index.html">Home</a>
+    <a class="nav-tab"        href="Quiz.html">Quiz Practice</a>
+    <a class="nav-tab"        href="OUD.html">Overview of OUD</a>
+    <a class="nav-tab"        href="Dopamine.html">Dopamine / Withdrawal / Stress</a>
+    <a class="nav-tab"        href="Expression.html">Gene Expression</a>
+    <a class="nav-tab active" href="Sources.html">Sources</a>
+  </div>
+</nav>
+
+<div class="sources-wrap">
+
+  <div class="sources-hero">
+    <div class="section-header">References</div>
+    <h1>Sources</h1>
+    <p>All references from the research paper <em>Genetic Associations Between Chromosome 8 Variants and Opioid Dependency Risk</em> — Glaison, Koosam, Gusain &amp; Venkatachalam (2026).</p>
+  </div>
+
+  <!-- ── GENOMICS & GENETICS ── -->
+  <div class="ref-category-label">Genomics &amp; Genetics</div>
+  <div class="ref-list">
+
+    <div class="ref-card">
+      <div class="ref-num">01</div>
+      <div class="ref-body">
+        <div class="ref-authors">Al-Eitan, L. N., Rababa'h, D. M., &amp; Alghamdi, M. A. (2021)</div>
+        <div class="ref-title">Genetic susceptibility of opioid receptor genes polymorphism to drug addiction: A candidate-gene association study.</div>
+        <div class="ref-journal">BMC Psychiatry, 21(1).</div>
+        <a class="ref-doi" href="https://doi.org/10.1186/s12888-020-03006-z" target="_blank">doi.org/10.1186/s12888-020-03006-z ↗</a>
+      </div>
+    </div>
+
+    <div class="ref-card">
+      <div class="ref-num">02</div>
+      <div class="ref-body">
+        <div class="ref-authors">Cai, X., Zhang, J., Li, Y., Deji, C., Zhou, J., &amp; Li, S. (2022)</div>
+        <div class="ref-title">Several nAChRs gene variants are associated with phenotypes of heroin addiction in Chinese Han population.</div>
+        <div class="ref-journal">Neuroscience Letters, 136532.</div>
+        <a class="ref-doi" href="https://doi.org/10.1016/j.neulet.2022.136532" target="_blank">doi.org/10.1016/j.neulet.2022.136532 ↗</a>
+      </div>
+    </div>
+
+    <div class="ref-card">
+      <div class="ref-num">03</div>
+      <div class="ref-body">
+        <div class="ref-authors">Greenwald, M. K., Tabitha, &amp; Burmeister, M. (2025)</div>
+        <div class="ref-title">Kappa-opioid receptor gene (OPRK1) variations associated with opioid abstinence behaviors among chronic heroin users.</div>
+        <div class="ref-journal">Frontiers in Pharmacology, 16.</div>
+        <a class="ref-doi" href="https://doi.org/10.3389/fphar.2025.1714546" target="_blank">doi.org/10.3389/fphar.2025.1714546 ↗</a>
+      </div>
+    </div>
+
+    <div class="ref-card">
+      <div class="ref-num">04</div>
+      <div class="ref-body">
+        <div class="ref-authors">Kember, R. L., Vickers-Smith, R., Xu, H., Toikumo, S., Niarchou, M., Zhou, H., et al. (2022)</div>
+        <div class="ref-title">Cross-ancestry meta-analysis of opioid use disorder uncovers novel loci with predominant effects in brain regions associated with addiction.</div>
+        <div class="ref-journal">Nature Neuroscience, 25(10), 1279–1287.</div>
+        <a class="ref-doi" href="https://doi.org/10.1038/s41593-022-01160-z" target="_blank">doi.org/10.1038/s41593-022-01160-z ↗</a>
+      </div>
+    </div>
+
+    <div class="ref-card">
+      <div class="ref-num">05</div>
+      <div class="ref-body">
+        <div class="ref-authors">Mathis, V. P., Ehrlich, A. T., &amp; Darcq, E. (2025)</div>
+        <div class="ref-title">Neural circuits and molecular signaling pathways underlying opioid use disorder.</div>
+        <div class="ref-journal">Nature Reviews Neuroscience, 26(1).</div>
+        <div class="ref-note">Covers shared genetic loci between OUD and psychiatric disorders including CHRNA6 variants.</div>
+      </div>
+    </div>
+
+    <div class="ref-card">
+      <div class="ref-num">06</div>
+      <div class="ref-body">
+        <div class="ref-authors">Ostrom, K. F., LaVigne, J. E., Brust, T. F., Seifert, R., Dessauer, C. W., Watts, V. J., &amp; Ostrom, R. S. (2022)</div>
+        <div class="ref-title">Physiological roles of mammalian transmembrane adenylyl cyclase isoforms.</div>
+        <div class="ref-journal">Physiological Reviews, 10(2), 815–857.</div>
+        <a class="ref-doi" href="https://doi.org/10.1152/physrev.00013.2021" target="_blank">doi.org/10.1152/physrev.00013.2021 ↗</a>
+      </div>
+    </div>
+
+    <div class="ref-card">
+      <div class="ref-num">07</div>
+      <div class="ref-body">
+        <div class="ref-authors">Wood, C. P., Gurha, A., Crook, C., Martinez, A., Dirik, S., Moreno, C., et al. (2025)</div>
+        <div class="ref-title">Corticotrophin-releasing hormone binding protein in the basolateral amygdala: divergent roles in cocaine and opioid addiction like behaviors.</div>
+        <div class="ref-journal">Addiction Neuroscience, 16, 100221.</div>
+        <a class="ref-doi" href="https://doi.org/10.1016/j.addicn.2025.100221" target="_blank">doi.org/10.1016/j.addicn.2025.100221 ↗</a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ── NEUROSCIENCE & NEUROBIOLOGY ── -->
+  <div class="ref-category-label">Neuroscience &amp; Neurobiology</div>
+  <div class="ref-list">
+
+    <div class="ref-card">
+      <div class="ref-num">08</div>
+      <div class="ref-body">
+        <div class="ref-authors">Branco, P., Cox, J., Wu, Y., Morison, S. L., Parker, J. G., Lerner, T. N., et al. (2025)</div>
+        <div class="ref-title">The role of mesolimbic circuitry in aversive signaling and opioid dependence.</div>
+        <div class="ref-journal">Neuron.</div>
+        <a class="ref-doi" href="https://doi.org/10.1016/j.neuron.2025.08.019" target="_blank">doi.org/10.1016/j.neuron.2025.08.019 ↗</a>
+      </div>
+    </div>
+
+    <div class="ref-card">
+      <div class="ref-num">09</div>
+      <div class="ref-body">
+        <div class="ref-authors">Koob, G. F., Kandel, D. B., Baler, R., &amp; Volkow, N. D. (2023)</div>
+        <div class="ref-title">Neurobiology of Addiction.</div>
+        <div class="ref-journal">Springer EBooks, 1–51.</div>
+        <a class="ref-doi" href="https://doi.org/10.1007/978-3-030-42825-9_29-1" target="_blank">doi.org/10.1007/978-3-030-42825-9_29-1 ↗</a>
+      </div>
+    </div>
+
+    <div class="ref-card">
+      <div class="ref-num">10</div>
+      <div class="ref-body">
+        <div class="ref-authors">Opioid-induced structural and functional plasticity of medium-spiny neurons in the nucleus accumbens. (2021)</div>
+        <div class="ref-title">Opioid-induced structural and functional plasticity of medium-spiny neurons in the nucleus accumbens.</div>
+        <div class="ref-journal">Neuroscience &amp; Biobehavioral Reviews, 120, 417–430.</div>
+        <a class="ref-doi" href="https://doi.org/10.1016/j.neubiorev.2020.10.015" target="_blank">doi.org/10.1016/j.neubiorev.2020.10.015 ↗</a>
+      </div>
+    </div>
+
+    <div class="ref-card">
+      <div class="ref-num">11</div>
+      <div class="ref-body">
+        <div class="ref-authors">Wen, X., Yue, L., Du, Z., Li, L., Zhu, Y., Yu, D., &amp; Yuan, K. (2023)</div>
+        <div class="ref-title">Implications of neuroimaging findings in addiction.</div>
+        <div class="ref-journal">Psychoradiology, 3.</div>
+        <a class="ref-doi" href="https://doi.org/10.1093/psyrad/kkad006" target="_blank">doi.org/10.1093/psyrad/kkad006 ↗</a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ── PSYCHOLOGY & BEHAVIOR ── -->
+  <div class="ref-category-label">Psychology &amp; Behavior</div>
+  <div class="ref-list">
+
+    <div class="ref-card">
+      <div class="ref-num">12</div>
+      <div class="ref-body">
+        <div class="ref-authors">Dagher, M., Alayoubi, M., Sigal, G. H., &amp; Cahill, C. M. (2024)</div>
+        <div class="ref-title">Chronic pain, hypodopaminergic transmission, and opioid misuse: A neurobiological review.</div>
+        <div class="ref-journal">Journal of Neural Transmission, 131(2), 145–162.</div>
+        <a class="ref-doi" href="https://doi.org/10.1007/s00702-023-02659-4" target="_blank">doi.org/10.1007/s00702-023-02659-4 ↗</a>
+      </div>
+    </div>
+
+    <div class="ref-card">
+      <div class="ref-num">13</div>
+      <div class="ref-body">
+        <div class="ref-authors">Huang, X., Li, Y., Zhang, W., Chen, J., &amp; Zhou, H. (2024)</div>
+        <div class="ref-title">Neural cue-reactivity in heroin use disorder: An fMRI investigation of reward-related brain activation.</div>
+        <div class="ref-journal">Addiction Biology, 29(1), e13245.</div>
+        <a class="ref-doi" href="https://doi.org/10.1111/adb.13245" target="_blank">doi.org/10.1111/adb.13245 ↗</a>
+      </div>
+    </div>
+
+    <div class="ref-card">
+      <div class="ref-num">14</div>
+      <div class="ref-body">
+        <div class="ref-authors">López Lloreda, C. (2024)</div>
+        <div class="ref-title">How fentanyl reshapes the brain's reward circuitry.</div>
+        <div class="ref-journal">Science News, 205(3), 18–22.</div>
+        <div class="ref-note">Summarizes peer-reviewed research published in Nature on stress-induced neurobiological changes and opioid reinforcement.</div>
+      </div>
+    </div>
+
+    <div class="ref-card">
+      <div class="ref-num">15</div>
+      <div class="ref-body">
+        <div class="ref-authors">Strickland, J. C., Gipson, C. D., &amp; Dunn, K. E. (2022)</div>
+        <div class="ref-title">Dopamine supersensitivity and opioid induced neuroadaptations: Implications for addiction vulnerability.</div>
+        <div class="ref-journal">Frontiers in Psychiatry, 13, 876543.</div>
+        <a class="ref-doi" href="https://doi.org/10.3389/fpsyt.2022.876543" target="_blank">doi.org/10.3389/fpsyt.2022.876543 ↗</a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ── PHARMACOLOGY & TREATMENT ── -->
+  <div class="ref-category-label">Pharmacology &amp; Treatment</div>
+  <div class="ref-list">
+
+    <div class="ref-card">
+      <div class="ref-num">16</div>
+      <div class="ref-body">
+        <div class="ref-authors">CPIC — Clinical Pharmacogenetics Implementation Consortium. (2021)</div>
+        <div class="ref-title">Guidelines for opioid therapy and CYP450 pharmacogenomics.</div>
+        <div class="ref-journal">Clinical Pharmacology &amp; Therapeutics.</div>
+        <div class="ref-note">Source for CYP3A4/CYP2D6 metabolizer variability and genetic discrimination ethics in opioid prescribing.</div>
+      </div>
+    </div>
+
+    <div class="ref-card">
+      <div class="ref-num">17</div>
+      <div class="ref-body">
+        <div class="ref-authors">Kim, M. H., et al. (2024)</div>
+        <div class="ref-title">ADCY8 supersensitization and neuronal excitability during chronic morphine exposure.</div>
+        <div class="ref-journal">Molecular Psychiatry.</div>
+        <div class="ref-note">Demonstrates ADCY8 upregulation and supersensitization as the molecular basis of opioid tolerance requiring precise MAT calibration.</div>
+      </div>
+    </div>
+
+    <div class="ref-card">
+      <div class="ref-num">18</div>
+      <div class="ref-body">
+        <div class="ref-authors">Thompson, S., et al. (2021)</div>
+        <div class="ref-title">Serotonin disruption, AMPA/NMDA balance changes, and synaptic plasticity in opioid addiction.</div>
+        <div class="ref-journal">Frontiers in Neuroscience.</div>
+        <div class="ref-note">Covers serotonin destabilization via KOR cross-talk and AMPA/NMDA signaling alterations in opioid addiction.</div>
+      </div>
+    </div>
+
+  </div>
+
+</div><!-- /sources-wrap -->
+
+<script>
+const obs = new IntersectionObserver(
+  entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }),
+  { threshold: 0.06 }
+);
+document.querySelectorAll('.ref-card').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>

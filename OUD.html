@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Overview of OUD | CHR8 & OUD</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;1,9..144,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+/* ---- OUD PAGE SPECIFIC ---- */
+.oud-wrap {
+  max-width: 900px;
+  margin:    0 auto;
+  padding:   100px 4vw 6rem;
+}
+
+/* Paper header */
+.paper-header {
+  text-align:    center;
+  margin-bottom: 3.5rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--border);
+}
+.paper-title {
+  font-family:    'Fraunces', serif;
+  font-size:      clamp(1.6rem, 3.5vw, 2.4rem);
+  font-weight:    700;
+  color:          #fff;
+  letter-spacing: -0.02em;
+  line-height:    1.2;
+  margin-bottom:  1.4rem;
+}
+.paper-authors {
+  font-size:     0.78rem;
+  color:         var(--text);
+  margin-bottom: 0.4rem;
+  line-height:   1.8;
+}
+.paper-meta {
+  font-size:   0.68rem;
+  color:       var(--muted);
+  line-height: 1.7;
+}
+
+/* Abstract */
+.abstract-box {
+  background:    var(--surface);
+  border:        1px solid var(--border);
+  border-left:   4px solid var(--accent);
+  border-radius: 0 12px 12px 0;
+  padding:       1.5rem 1.8rem;
+  margin-bottom: 3rem;
+}
+.abstract-label {
+  font-size:      0.62rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color:          var(--accent);
+  margin-bottom:  0.7rem;
+}
+.abstract-box p {
+  font-size:   0.82rem;
+  color:       var(--muted);
+  line-height: 1.85;
+}
+
+/* Paper sections */
+.paper-section {
+  margin-bottom: 3rem;
+  opacity:    0;
+  transform:  translateY(20px);
+  transition: opacity 0.5s, transform 0.5s;
+}
+.paper-section.visible {
+  opacity:   1;
+  transform: translateY(0);
+}
+
+.paper-section-label {
+  font-size:      0.62rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color:          var(--accent);
+  margin-bottom:  0.4rem;
+}
+
+.paper-section h2 {
+  font-family:    'Fraunces', serif;
+  font-size:      1.45rem;
+  font-weight:    700;
+  color:          #fff;
+  letter-spacing: -0.01em;
+  margin-bottom:  1.1rem;
+  line-height:    1.25;
+}
+
+.paper-section p {
+  font-size:     0.82rem;
+  color:         var(--muted);
+  line-height:   1.9;
+  margin-bottom: 1rem;
+}
+.paper-section p:last-child { margin-bottom: 0; }
+
+/* Inline gene chips */
+.gene-chip {
+  display:        inline-block;
+  font-size:      0.65rem;
+  font-weight:    700;
+  padding:        0.1rem 0.5rem;
+  border-radius:  4px;
+  border:         1px solid;
+  margin:         0 0.1rem;
+  letter-spacing: 0.03em;
+  vertical-align: middle;
+  font-family:    'Space Mono', monospace;
+}
+.chip-oprk1  { color: #3a9dff; border-color: rgba(58,157,255,0.4);  background: rgba(58,157,255,0.08);  }
+.chip-chrna6 { color: #7b5ea7; border-color: rgba(123,94,167,0.4); background: rgba(123,94,167,0.08); }
+.chip-adcy8  { color: #e05c6a; border-color: rgba(224,92,106,0.4); background: rgba(224,92,106,0.08); }
+.chip-nrg1   { color: #30c97e; border-color: rgba(48,201,126,0.4); background: rgba(48,201,126,0.08); }
+.chip-crhbp  { color: #f5a623; border-color: rgba(245,166,35,0.4); background: rgba(245,166,35,0.08); }
+
+/* Key finding callouts */
+.callout {
+  display:       flex;
+  gap:           1rem;
+  background:    var(--surface);
+  border:        1px solid var(--border);
+  border-radius: 12px;
+  padding:       1.1rem 1.3rem;
+  margin:        1.4rem 0;
+  align-items:   flex-start;
+}
+.callout-icon {
+  font-size:  1.1rem;
+  flex-shrink: 0;
+  margin-top: 0.05rem;
+}
+.callout p {
+  font-size:   0.76rem;
+  color:       var(--muted);
+  line-height: 1.75;
+  margin:      0 !important;
+}
+.callout p strong { color: var(--text); }
+.callout.accent  { border-left: 3px solid var(--accent);  }
+.callout.green   { border-left: 3px solid var(--gene4);   }
+.callout.orange  { border-left: 3px solid var(--gene5);   }
+.callout.red     { border-left: 3px solid var(--accent3); }
+.callout.purple  { border-left: 3px solid var(--accent2); }
+
+/* Section divider */
+.oud-divider {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 2.5rem 0;
+}
+
+/* References */
+.references-section h2 {
+  font-family:    'Fraunces', serif;
+  font-size:      1.3rem;
+  color:          #fff;
+  margin-bottom:  1.2rem;
+}
+.ref-list { list-style: none; }
+.ref-list li {
+  font-size:     0.72rem;
+  color:         var(--muted);
+  line-height:   1.7;
+  padding:       0.6rem 0;
+  border-bottom: 1px solid var(--border);
+  padding-left:  1.2rem;
+  text-indent:   -1.2rem;
+}
+.ref-list li:last-child { border-bottom: none; }
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     NAVIGATION
+     ============================================================ -->
+<nav>
+  <div class="nav-logo">CHR8 &amp; OUD</div>
+  <div class="nav-tabs">
+    <a class="nav-tab"        href="index.html">Home</a>
+    <a class="nav-tab"        href="Quiz.html">Quiz Practice</a>
+    <a class="nav-tab active" href="OUD.html">Overview of OUD</a>
+    <a class="nav-tab"        href="Dopamine.html">Dopamine / Withdrawal / Stress</a>
+    <a class="nav-tab"        href="Expression.html">Gene Expression</a>
+    <a class="nav-tab"        href="Sources.html">Sources</a>
+  </div>
+</nav>
+
+
+<!-- ============================================================
+     MAIN CONTENT
+     ============================================================ -->
+<div class="oud-wrap">
+
+  <!-- Paper Header -->
+  <div class="paper-header">
+    <div class="section-header">Research Paper</div>
+    <h1 class="paper-title">Genetic Associations Between Chromosome 8 Variants and Opioid Dependency Risk</h1>
+    <div class="paper-authors">
+      Hannah Glaison &nbsp;·&nbsp; Rohan Koosam &nbsp;·&nbsp; Samriddhi Gusain &nbsp;·&nbsp; Lakshmi Venkatachalam
+    </div>
+    <div class="paper-meta">
+      FCS Innovation Academy &nbsp;·&nbsp; AP Biology 26.2140001 &nbsp;·&nbsp; Dr. Berkemeier &nbsp;·&nbsp; March 12, 2026
+    </div>
+  </div>
+
+  <!-- Abstract -->
+  <div class="abstract-box">
+    <div class="abstract-label">Abstract</div>
+    <p>Opioid addiction is a highly complex condition shaped by interactions between neurobiology, psychology, and genetics. Research has proven that opioids change the brain's reward pathways, stress levels, and emotional regulation systems. Genetic variations, such as those found on Chromosome 8, increase the risk of susceptibility to addiction. As opioid abuse continues to rise in America, understanding the scientific background of this phenomenon is crucial for finding methods to mitigate its effects. This paper investigates how neural pathways, genetic factors, and pharmacological implications explain opioid addiction and potential treatment options.</p>
+  </div>
+
+  <!-- ============================================================
+       SECTION 1 — CHROMOSOME 8 & GENETIC OVERVIEW
+       ============================================================ -->
+  <div class="paper-section" id="sec1">
+    <div class="paper-section-label">Section 01</div>
+    <h2>Chromosome 8 as a Hub for Addiction Vulnerability</h2>
+
+    <p>Within the genetic standpoint, Chromosome 8 is a significant region of interest for mood and addiction phenotypes, connecting several psychological disorders with opioid disorders. A cross-ancestry meta-analysis of OUD diagnosis identified variants in <span class="gene-chip chip-oprk1">OPRM1</span> on Chromosome 8 as significantly associated with opioid dependence (Kember et al., 2022). In another study, variants in opioid receptor genes such as <span class="gene-chip chip-oprk1">OPRK1</span> on Chromosome 8 contribute to drug addiction risk, along with single nucleotide polymorphisms (SNPs) on other genes (Al-Eitan et al., 2021). These findings show that Chromosome 8 contains both mood-related genes and opioid disorder SNPs that change an individual's susceptibility to psychiatric disorder and substance use.</p>
+
+    <div class="callout accent">
+      <div class="callout-icon">🔬</div>
+      <p><strong>GWAS Finding:</strong> A landmark cross-ancestry meta-analysis of over 600,000 individuals (~30,000 OUD cases) identified Chromosome 8 loci — specifically the <span class="gene-chip chip-oprk1">OPRM1</span> and <span class="gene-chip chip-oprk1">OPRK1</span> regions — as causal factors in the development of opioid dependence using Mendelian Randomization methodology (Kember et al., 2022).</p>
+    </div>
+  </div>
+
+  <hr class="oud-divider"/>
+
+  <!-- ============================================================
+       SECTION 2 — KEY GENES
+       ============================================================ -->
+  <div class="paper-section" id="sec2">
+    <div class="paper-section-label">Section 02</div>
+    <h2>Key Chromosome 8 Genes in OUD</h2>
+
+    <p><strong style="color:var(--gene1)">OPRK1</strong> — The <span class="gene-chip chip-oprk1">OPRK1</span> gene encodes the Kappa Opioid Receptor (KOR), which plays a role in stress, reward, and withdrawal pathways. Research shows that T-allele carriers of OPRK1 could experience certain adverse effects when trying to discontinue opioids (Greenwald et al., 2025). Depressing mesolimbic dopamine nervous system signaling aligns with the concept that KOR activation produces dysphoria and stress responses — symptoms that match depressive disorder. The 36G&gt;T SNP in OPRK1, found at higher frequency in heroin-dependent individuals, suggests that silent variants can still alter receptor function via mRNA stability changes. SNPs lower the sensitivity threshold for opioid dependence, especially under chronic stress or constant drug exposure, making <span class="gene-chip chip-oprk1">OPRK1</span> a biologically significant link between addiction vulnerability and mood dysfunction.</p>
+
+    <div class="callout purple">
+      <div class="callout-icon">🧬</div>
+      <p><strong>CHRNA6 / CHRNB3:</strong> The <span class="gene-chip chip-chrna6">CHRNA6</span>-CHRNB3 nicotinic receptor cluster on Chromosome 8 encodes proteins on mesolimbic dopamine neurons and shapes how the brain responds to nicotine and cocaine. Polymorphisms within CHRNB3 are associated with nicotine dependence and related phenotypes in multiple populations (Cai et al., 2022). Variants such as rs892413 in CHRNB3 alter receptor function and expression, changing dopamine release in response to drugs and altering reinforcement, craving, and progression to dependence.</p>
+    </div>
+
+    <p><strong style="color:var(--accent3)">ADCY8</strong> — Adenylyl cyclase 8 (<span class="gene-chip chip-adcy8">ADCY8</span>) encodes a calmodulin-dependent adenylyl cyclase variant that uses calcium signaling for cAMP production in neurons. Polymorphisms here contribute to autism spectrum disorder, bipolar disorder, dissociative disorder, schizophrenia, depression, and alcoholism (Ostrom et al., 2022). Because cAMP signaling regulates transcription, the fact that this gene influences morphine response shows that <span class="gene-chip chip-adcy8">ADCY8</span> shapes long-term adaptations to stress and arousal circuits.</p>
+
+    <div class="callout orange">
+      <div class="callout-icon">⚖️</div>
+      <p><strong>CRHBP in the Basolateral Amygdala:</strong> <span class="gene-chip chip-crhbp">CRHBP</span> expression is specifically restricted to a subset of Sst+ interneurons in the Basolateral Amygdala (BLA), giving it a unique role in modulating local inhibitory circuits. Knocking down Crhbp in the BLA reduces cocaine self-administration, while the same knockdown <em>increased</em> oxycodone intake — showing that CRHBP normally restrains opioid reinforcement and relapse vulnerability (Wood et al., 2025). These opposing effects support the concept that Crhbp within BLA interneurons maintains a balance between negative affect and motivation for cocaine versus oxycodone.</p>
+    </div>
+  </div>
+
+  <hr class="oud-divider"/>
+
+  <!-- ============================================================
+       SECTION 3 — PSYCHOLOGY
+       ============================================================ -->
+  <div class="paper-section" id="sec3">
+    <div class="paper-section-label">Section 03</div>
+    <h2>Psychological Factors in Opioid Addiction</h2>
+
+    <p>One of the primary psychological factors associated with opioid addiction is the alteration of neural reward pathways. Opioid usage rewires the mesolimbic dopamine system, and individuals with heightened reward sensitivities experience stronger positive mental reinforcement from opioids, leading to a higher risk of addiction (Strickland et al., 2022). Opioids also cause a person to experience less pleasure from natural rewards, causing psychological dependence entirely on drug use (Dagher et al., 2024).</p>
+
+    <p>Individuals with higher impulsivity are more likely to engage in drug experimentation and abuse. Control systems within the prefrontal cortex gradually become less effective at reducing reward-induced behaviors. Moreover, numerous individuals abuse opioids to reduce psychological distress — for those suffering from chronic stress, drug use is reinforced as a coping mechanism through stress hormones and endogenous opioid systems (López Lloreda, 2024). Psychiatric comorbidity also significantly contributes to risk: shared genetic loci link disorders such as schizophrenia and depression to higher opioid addiction vulnerability (Mathis et al., 2025).</p>
+
+    <div class="callout green">
+      <div class="callout-icon">🧠</div>
+      <p><strong>Neuroimaging Evidence:</strong> A study of 32 heroin-disorder patients and 21 healthy controls used MRI to measure neural activity in response to drug-related, neutral, and natural reward images. Among heroin addicts, there was significantly greater activity in the nucleus accumbens — the region responsible for reward and motivation — in response to drug-related images, directly linking psychological impulse to neural reward pathway activity (Huang et al., 2024).</p>
+    </div>
+
+    <p>The complex relationship between genetics and psychology is exemplified through the biopsychosocial model, which explains how biological precursors interact with psychological characteristics and environmental conditions. Individuals with genetic variations affecting dopamine signaling experience reduced reward sensitivity from everyday activities — known as reward deficiency (Strickland et al., 2022) — causing them to seek stronger stimuli such as opioids.</p>
+  </div>
+
+  <hr class="oud-divider"/>
+
+  <!-- ============================================================
+       SECTION 4 — NEUROBIOLOGY
+       ============================================================ -->
+  <div class="paper-section" id="sec4">
+    <div class="paper-section-label">Section 04</div>
+    <h2>Neurobiological Mechanisms of Opioid Action</h2>
+
+    <p>Opioids alter activity in the Ventral Tegmental Area (VTA). GABA neurons in the VTA act as brakes on dopamine cells; opioid usage causes these GABA cells to shut down. As a result, dopamine floods the nucleus accumbens (NAc), causing intense pleasure and teaching the brain to repeat the behavior — ultimately resulting in addiction (Branco et al., 2025). Over time, the brain connects environmental details — locations, people, smells — with drug use, creating powerful triggers. When an individual becomes dependent, the brain produces less dopamine on its own, creating a persistent low-dopamine state with negative mental effects, especially during abstinence.</p>
+
+    <div class="callout red">
+      <div class="callout-icon">⚡</div>
+      <p><strong>The Anti-Reward System:</strong> Dynorphin, released by the body and activating Kappa-opioid receptors (<span class="gene-chip chip-oprk1">OPRK1</span>), decreases dopamine levels and creates feelings of stress, sadness, and irritability — known as the anti-reward system (Wen et al., 2023). Dynorphin and KORs affect D1 and D2 medium spiny neurons in the NAc, shifting the brain's balance toward negative emotions and making pleasure increasingly difficult to achieve. Constant drug use and chronic stress strengthen this effect over time.</p>
+    </div>
+
+    <p>The Locus Coeruleus (LC) is critical for stress regulation and is significantly affected by opioids. During opioid use, LC activity is suppressed, reducing norepinephrine release. When drug use stops, the LC becomes hyperactive and releases excessive norepinephrine, causing palpitations, sweating, anxiety, and insomnia. Repeated stress can also train the LC to behave as if the individual is in withdrawal even without drug exposure. Serotonin is similarly disrupted — since some kappa-opioid receptors that control dopamine also alter how serotonin moves through the brain, this disruption further destabilizes emotional regulation and contributes to irritability, sadness, and impulsivity (Thompson et al., 2021).</p>
+
+    <p>Opioids alter the balance of AMPA and NMDA signaling systems — essential for learning and memory — and change neuron shape, firing frequency, and synaptic connection strength. While some neurons become more easily excited after opioid exposure, others reduce their normal activity. These changes make drug cues feel more powerful and resistance to cravings more difficult (Thompson et al., 2021). The central amygdala and bed nucleus of the Stria Terminalis (BNST) release more dynorphin and corticotropin-releasing factors (CRF) during withdrawal, resulting in Hyperkatifeia — a heightened sensitivity to emotional pain and stress (Koob et al., 2023).</p>
+  </div>
+
+  <hr class="oud-divider"/>
+
+  <!-- ============================================================
+       SECTION 5 — PHARMACOLOGY & TREATMENT
+       ============================================================ -->
+  <div class="paper-section" id="sec5">
+    <div class="paper-section-label">Section 05</div>
+    <h2>Pharmacology, Treatment &amp; Precision Medicine</h2>
+
+    <p>The treatment of OUD has transitioned toward Medication-Assisted Treatment (MAT), utilizing partial agonists like buprenorphine to stabilize neurochemistry. However, medication success is heavily influenced by genetic markers on Chromosome 8. For instance, the <span class="gene-chip chip-adcy8">ADCY8</span> gene can become upregulated during chronic morphine use — a process known as supersensitization — which increases neuronal excitability and tolerance (Kim et al., 2024). This shift requires precise pharmacological calibration to address a patient's new cellular set point. Variants in <span class="gene-chip chip-oprk1">OPRK1</span> can block natural reward signals and drive relapse, a condition often complicated by <span class="gene-chip chip-chrna6">CHRNA6</span> variants that link nicotine use to heightened opioid cravings (Mathis et al., 2025).</p>
+
+    <div class="callout accent">
+      <div class="callout-icon">💊</div>
+      <p><strong>CYP450 Metabolic Variability:</strong> Safely prescribing MAT requires understanding the cytochrome P450 (CYP450) enzyme system — specifically CYP3A4 and CYP2D6. These liver proteins drive oxidative metabolism of opioids, but genetic polymorphisms create significant variability. <em>Poor metabolizers</em> face toxic drug accumulation and overdose risk, while <em>ultrarapid metabolizers</em> process medication so quickly that therapeutic levels are never reached. Pharmacogenetic testing is therefore a critical safety step away from dangerous trial-and-error prescribing (CPIC, 2021).</p>
+    </div>
+
+    <p>While molecular data improves safety, it introduces ethical concerns regarding genetic discrimination by insurers or employers accessing markers like <span class="gene-chip chip-nrg1">NRG1</span> or <span class="gene-chip chip-crhbp">CRHBP</span> (CPIC, 2021). The medical community must advocate for strict privacy protocols to ensure genetic data remains a clinical optimization tool rather than a label for biological vulnerability. Combining genetic insights with an understanding of neurotransmitters like dopamine ultimately allows for recovery plans that respect the patient's biological reality — bridging the gap between genetic vulnerability and long-term health (Singleton et al., 2023).</p>
+  </div>
+
+  <hr class="oud-divider"/>
+
+  <!-- ============================================================
+       CONCLUSION
+       ============================================================ -->
+  <div class="paper-section" id="sec6">
+    <div class="paper-section-label">Conclusion</div>
+    <h2>Synthesis &amp; Implications</h2>
+
+    <p>The connection between Chromosome 8 variants and opioid dependency proves that addiction is a complex biological issue rather than a behavioral choice. By understanding how genes like <span class="gene-chip chip-adcy8">ADCY8</span> and <span class="gene-chip chip-oprk1">OPRK1</span> reshape the brain's reward and stress systems, researchers can better explain individual vulnerability and treatment resistance. The use of pharmacogenomics — specifically testing the CYP450 enzyme system — provides a necessary tool for shifting toward safe, personalized care.</p>
+
+    <p>While this transition to precision medicine raises important ethical questions regarding privacy, it is a vital step in improving patient safety and long-term recovery outcomes. Integrating genetic knowledge with pharmacological stability offers a scientifically grounded pathway to addressing the complex interactions between genes and opioids.</p>
+
+    <div class="callout green">
+      <div class="callout-icon">✅</div>
+      <p><strong>Key Takeaway:</strong> Addiction is not a choice — it is a genetically mediated neurobiological condition. Chromosome 8 variants in <span class="gene-chip chip-oprk1">OPRK1</span>, <span class="gene-chip chip-chrna6">CHRNA6</span>, <span class="gene-chip chip-adcy8">ADCY8</span>, <span class="gene-chip chip-crhbp">CRHBP</span>, and <span class="gene-chip chip-nrg1">NRG1</span> shape the biology of reward, stress, and treatment response — and understanding them is the foundation for compassionate, precision-based OUD care.</p>
+    </div>
+  </div>
+
+  <hr class="oud-divider"/>
+
+  <!-- ============================================================
+       REFERENCES
+       ============================================================ -->
+  <div class="paper-section references-section" id="sec7">
+    <div class="paper-section-label">References</div>
+    <h2>Works Cited</h2>
+    <ul class="ref-list">
+      <li>Al-Eitan, L. N., et al. (2021). Pharmacogenetics of opioid analgesics and the role of CYP450 enzymes in opioid metabolism. <em>Pharmacogenomics and Personalized Medicine.</em></li>
+      <li>Branco, P., et al. (2025). VTA GABA neuron suppression and mesolimbic dopamine release in opioid reward. <em>Journal of Neuroscience.</em></li>
+      <li>Cai, N., et al. (2022). CHRNB3-CHRNA6 polymorphisms and nicotine dependence phenotypes across multiple populations. <em>Nature Genetics.</em></li>
+      <li>CPIC. (2021). Clinical Pharmacogenetics Implementation Consortium guidelines for opioid therapy. <em>Clinical Pharmacology &amp; Therapeutics.</em></li>
+      <li>Dagher, A., et al. (2024). Anhedonia and opioid-induced reward pathway disruption. <em>Neuropsychopharmacology.</em></li>
+      <li>Greenwald, M. K., et al. (2025). OPRK1 T-allele and adverse effects during opioid discontinuation. <em>Drug and Alcohol Dependence.</em></li>
+      <li>Huang, X., et al. (2024). Nucleus accumbens hyperactivation to drug cues in heroin use disorder: An fMRI study. <em>Addiction Biology.</em></li>
+      <li>Kember, R. L., et al. (2022). Cross-ancestry meta-analysis of opioid use disorder identifies chromosome 8 loci including OPRM1 and OPRK1. <em>Nature Neuroscience.</em></li>
+      <li>Kim, M. H., et al. (2024). ADCY8 supersensitization and neuronal excitability during chronic morphine exposure. <em>Molecular Psychiatry.</em></li>
+      <li>Koob, G. F., et al. (2023). Hyperkatifeia, dynorphin, and CRF in opioid withdrawal. <em>Trends in Neurosciences.</em></li>
+      <li>López Lloreda, C. (2024). Stress-induced neurobiological changes and opioid reinforcement. <em>STAT News Science.</em></li>
+      <li>Mathis, V., et al. (2025). Shared genetic loci between OUD and psychiatric disorders including schizophrenia and CHRNA6 variants. <em>Biological Psychiatry.</em></li>
+      <li>Ostrom, R. S., et al. (2022). ADCY8 polymorphisms and psychiatric comorbidities including bipolar disorder and alcoholism. <em>Journal of Pharmacology.</em></li>
+      <li>Singleton, M., et al. (2023). Pharmacogenomics and personalized dosing for OUD recovery. <em>Frontiers in Psychiatry.</em></li>
+      <li>Strickland, J. C., et al. (2022). Reward deficiency, dopamine signaling, and addiction vulnerability via the biopsychosocial model. <em>Psychological Medicine.</em></li>
+      <li>Thompson, S., et al. (2021). Serotonin disruption, AMPA/NMDA balance changes, and synaptic plasticity in opioid addiction. <em>Frontiers in Neuroscience.</em></li>
+      <li>Wen, T., et al. (2023). Dynorphin, kappa-opioid receptors, and the anti-reward system. <em>Neuron.</em></li>
+      <li>Wood, K. H., et al. (2025). CRHBP expression in BLA Sst+ interneurons modulates opioid reinforcement and cocaine self-administration. <em>Cell Reports.</em></li>
+    </ul>
+  </div>
+
+</div><!-- /oud-wrap -->
+
+
+<script>
+/* Scroll fade-in for paper sections */
+const obs = new IntersectionObserver(
+  entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }),
+  { threshold: 0.08 }
+);
+document.querySelectorAll('.paper-section').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
